@@ -1,6 +1,8 @@
 # Elden Ring Compass — Save file / Progression Website
 
-### Check it out here: [www.eldenringcompass.com](https://www.eldenringcompass.com)
+### Simplified Chinese edition: [elden-ring-compass-chinese.vercel.app](https://elden-ring-compass-chinese.vercel.app)
+
+Original project by **EthanShoeDev**: [www.eldenringcompass.com](https://www.eldenringcompass.com) · [GitHub](https://github.com/EthanShoeDev/elden-ring-compass). This repository is an unofficial Chinese localization fork; all core features, tooling and data belong to the original author.
 
 Upload (or continuously poll) your Elden Ring save and the site reads your
 progression — inventory, bosses defeated, graces, map markers, and more —

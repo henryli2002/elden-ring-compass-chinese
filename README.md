@@ -1,8 +1,8 @@
 # 艾尔登法环指南针 · Elden Ring Compass
 
-[原项目](https://github.com/EthanShoeDev/elden-ring-compass) · [上游英文说明与鸣谢](README.en.md) · [测试报告](TEST-REPORT.md) · [未匹配术语](scripts/zh/unmatched.json)
+[在线访问：elden-ring-compass-chinese.vercel.app](https://elden-ring-compass-chinese.vercel.app) · [原项目](https://github.com/EthanShoeDev/elden-ring-compass) · [上游英文说明与鸣谢](README.en.md) · [测试报告](TEST-REPORT.md) · [未匹配术语](scripts/zh/unmatched.json)
 
-这是基于 EthanShoeDev 项目的简体中文开发版。默认显示简体中文，顶栏“中 / EN”可切换语言。名称搜索可以输入英文或已收录的中文。未收录的名称可能显示英文。当前缺少真实中英文 FMG 数据，未完成官方术语核验、网页实测和生产构建，详见测试报告。
+这是基于 EthanShoeDev 项目 https://www.eldenringcompass.com 的简体中文开发版。默认显示简体中文，顶栏“中 / EN”可切换语言。名称搜索可以输入英文或已收录的中文。未收录的名称可能显示英文。当前缺少真实中英文 FMG 数据，未完成官方术语核验、网页实测和生产构建，详见测试报告。
 
 网站沿用原有的浏览器端只读存档解析、交互地图、首领及赐福追踪、置物包、支线、概览、武器计算器与进度分享。可先不连接存档浏览，或在“连接存档”中选择电脑上的存档副本。项目自带测试文件 `packages/save-parser/test/fixtures/ER0000.sl2`。本次修改没有新增向外发送存档的代码，没有写入存档或注入游戏进程。分享链接仍按原项目的方式包含进度信息。
 
@@ -89,6 +89,15 @@ bun run build
 
 本地构建采用上游 Vite 与 Nitro 配置。使用默认 Node 服务预设时，在仓库根目录运行 `node apps/web/.output/server/index.mjs`，同时保留完整的 `apps/web/.output/public`。使用 Vercel 时将仓库根目录作为项目根目录，沿用 `vercel.json` 的安装与构建配置。部署后检查首页地图切片、物品图标、存档工作线程、刷新子路由和语言偏好。
 
+## 原作者与原项目
+
+- 原作者：**EthanShoeDev**
+- 原项目仓库：https://github.com/EthanShoeDev/elden-ring-compass
+- 原项目网址：https://www.eldenringcompass.com
+- 本简体中文版网址：https://elden-ring-compass-chinese.vercel.app
+
+本仓库是个人维护的非官方中文本地化版本，与原作者无关。全部核心功能、游戏数据提取工具和存档解析器均来自原项目，详见 [原 README](README.en.md)。
+
 ## 来源和使用范围
 
-保留上游英文说明、作者、站点链接、前端鸣谢和第三方数据来源说明，参见 [原 README](README.en.md) 与 [vendored-data](packages/vendored-data/README.md)。本地上游快照和所检查的 msg 仓库根目录均未见明确根许可证。游戏素材和文本的使用、再分发授权仍需核实。此副本未打包新下载的官方中文原文库，未公开发布。对外分发前请核对项目代码、游戏素材、翻译数据及各依赖的授权范围。
+保留上游英文说明、作者、站点链接、前端鸣谢和第三方数据来源说明，参见 [原 README](README.en.md) 与 [vendored-data](packages/vendored-data/README.md)。本地上游快照和所检查的 msg 仓库根目录均未见明确根许可证。游戏素材和文本的使用、再分发授权仍需核实。此副本未打包新下载的官方中文原文库，现通过 Vercel 公开部署在上述中文网址。对外分发前请核对项目代码、游戏素材、翻译数据及各依赖的授权范围。
