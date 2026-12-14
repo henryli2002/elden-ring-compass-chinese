@@ -1,3 +1,4 @@
+import { rowName, t } from '@/i18n/text';
 import { useAtomValue } from '@effect/atom-react';
 import { useHydrated } from '@tanstack/react-router';
 import {
@@ -142,9 +143,9 @@ function MapRightRail({
         <Button
           variant='outline'
           size='icon'
-          aria-label={nearbyOpen ? 'Hide nearby items' : 'Show nearby items'}
+          aria-label={t(nearbyOpen ? 'Hide nearby items' : 'Show nearby items')}
           aria-expanded={nearbyOpen}
-          title='Nearby items'
+          title={t('Nearby items')}
           className={cn('pointer-events-auto', OVERLAY_BUTTON)}
           onClick={() => setNearbyOpen((o) => !o)}
         >
@@ -153,9 +154,11 @@ function MapRightRail({
         <Button
           variant='outline'
           size='icon'
-          aria-label={controlsOpen ? 'Hide map controls' : 'Show map controls'}
+          aria-label={t(
+            controlsOpen ? 'Hide map controls' : 'Show map controls',
+          )}
           aria-expanded={controlsOpen}
-          title='Map controls'
+          title={t('Map controls')}
           className={cn('pointer-events-auto', OVERLAY_BUTTON)}
           onClick={() => setControlsOpen((o) => !o)}
         >
@@ -173,7 +176,7 @@ function MapRightRail({
           )}
         >
           <div>
-            <PanelLabel>Layers</PanelLabel>
+            <PanelLabel>{t('Layers')}</PanelLabel>
             <div className='flex flex-col gap-1.5'>
               {Arr.map(LAYER_META, ({ key, label, icon: Icon, color }) => (
                 <label
@@ -184,7 +187,7 @@ function MapRightRail({
                     style={{ color }}
                     className={cn('size-4', !layers[key] && 'opacity-40')}
                   />
-                  {label}
+                  {t(label)}
                   <Switch
                     className='ml-auto'
                     checked={layers[key]}
@@ -195,7 +198,7 @@ function MapRightRail({
             </div>
           </div>
           <div className='border-t border-border pt-2.5'>
-            <PanelLabel>Quick select</PanelLabel>
+            <PanelLabel>{t('Quick select')}</PanelLabel>
             <div className='flex flex-col gap-0.5'>
               <Button
                 variant='ghost'
@@ -203,7 +206,8 @@ function MapRightRail({
                 className='w-full justify-start font-normal'
                 onClick={() => onQuickSelect('grace', true)}
               >
-                <MapPinIcon className='text-amber-400' /> Discovered Graces
+                <MapPinIcon className='text-amber-400' />{' '}
+                {t('Discovered Graces')}
               </Button>
               <Button
                 variant='ghost'
@@ -211,7 +215,7 @@ function MapRightRail({
                 className='w-full justify-start font-normal'
                 onClick={() => onQuickSelect('grace', false)}
               >
-                <MapPinIcon /> Undiscovered Graces
+                <MapPinIcon /> {t('Undiscovered Graces')}
               </Button>
               <Button
                 variant='ghost'
@@ -219,7 +223,7 @@ function MapRightRail({
                 className='w-full justify-start font-normal'
                 onClick={() => onQuickSelect('boss', true)}
               >
-                <SkullIcon /> Completed Bosses
+                <SkullIcon /> {t('Completed Bosses')}
               </Button>
               <Button
                 variant='ghost'
@@ -227,7 +231,7 @@ function MapRightRail({
                 className='w-full justify-start font-normal'
                 onClick={() => onQuickSelect('boss', false)}
               >
-                <SkullIcon /> Incomplete Bosses
+                <SkullIcon /> {t('Incomplete Bosses')}
               </Button>
             </div>
           </div>
@@ -239,7 +243,8 @@ function MapRightRail({
               disabled={pinCount === 0}
               onClick={onClearPins}
             >
-              <Trash2Icon /> Clear pins{pinCount > 0 ? ` (${pinCount})` : ''}
+              <Trash2Icon /> {t('Clear pins')}
+              {pinCount > 0 ? ` (${pinCount})` : ''}
             </Button>
           </div>
         </div>
@@ -264,7 +269,8 @@ function MapLegendOverlay({ defaultOpen }: { defaultOpen: boolean }) {
           className={OVERLAY_BUTTON}
           onClick={() => setOpen(true)}
         >
-          <MapPinGlyph className='size-3.5 text-amber-400' filled /> Legend
+          <MapPinGlyph className='size-3.5 text-amber-400' filled />{' '}
+          {t('Legend')}
         </Button>
       </div>
     );
@@ -278,12 +284,12 @@ function MapLegendOverlay({ defaultOpen }: { defaultOpen: boolean }) {
     >
       <button
         type='button'
-        aria-label='Collapse legend'
+        aria-label={t('Collapse legend')}
         className='mb-1.5 flex w-full cursor-pointer items-center justify-between gap-6'
         onClick={() => setOpen(false)}
       >
         <span className='text-[11px] font-semibold tracking-wide uppercase'>
-          Legend
+          {t('Legend')}
         </span>
         <ChevronDownIcon className='size-3.5' />
       </button>
@@ -299,7 +305,7 @@ function MapLegendOverlay({ defaultOpen }: { defaultOpen: boolean }) {
             style={{ color: '#8c7a3e' }}
             filled
           />{' '}
-          Graces (found / undiscovered)
+          {t('Graces (found / undiscovered)')}
         </span>
         <span className='flex items-center gap-1'>
           <MapPinGlyph
@@ -312,7 +318,7 @@ function MapLegendOverlay({ defaultOpen }: { defaultOpen: boolean }) {
             style={{ color: '#8a4040' }}
             filled
           />{' '}
-          Bosses (defeated / remaining)
+          {t('Bosses (defeated / remaining)')}
         </span>
         <span className='flex items-center gap-1'>
           <MapPinGlyph
@@ -325,16 +331,16 @@ function MapLegendOverlay({ defaultOpen }: { defaultOpen: boolean }) {
             style={{ color: '#356e7a' }}
             filled
           />{' '}
-          Items (collected / not collected)
+          {t('Items (collected / not collected)')}
         </span>
         <span className='flex items-center gap-1.5'>
           <span className='size-2.5 rounded-full bg-amber-500 ring-2 ring-amber-500/40' />{' '}
-          You are here
+          {t('You are here')}
         </span>
         <span className='flex items-center gap-1.5'>
           <span className='size-2.5 rotate-45 bg-yellow-400 shadow-[0_0_5px_1px_rgba(250,204,21,.7)]' />
           <span className='size-2.5 rotate-45 border border-yellow-400/70' />{' '}
-          Lost runes (active / recovered)
+          {t('Lost runes (active / recovered)')}
         </span>
       </div>
     </div>
@@ -344,7 +350,7 @@ function MapLegendOverlay({ defaultOpen }: { defaultOpen: boolean }) {
 function MapFallback({ message }: { message: string }) {
   return (
     <div className='flex h-full w-full items-center justify-center bg-[#0a0a0a] text-sm text-muted-foreground'>
-      {message}
+      {t(message)}
     </div>
   );
 }
@@ -420,6 +426,7 @@ function useSelectedPins(): MapPin[] {
               {
                 kind: 'grace',
                 name: e.name,
+                displayName: rowName(e.name, e),
                 category: 'Site of Grace',
                 description: '',
                 discovered: e.on, // found → brighter shade
@@ -433,6 +440,7 @@ function useSelectedPins(): MapPin[] {
             {
               kind: 'boss',
               name: e.name,
+              displayName: rowName(e.name, e),
               category: 'Boss',
               description: '',
               discovered: e.on, // defeated → brighter shade
@@ -449,6 +457,7 @@ function useSelectedPins(): MapPin[] {
             {
               kind: 'boss',
               name: pin.name,
+              displayName: rowName(pin.name, { id: pin.flag, type: 'boss' }),
               category: 'Boss',
               description: '',
               discovered: defeated,
@@ -474,6 +483,7 @@ function useSelectedPins(): MapPin[] {
         return Arr.map(locations, (p) => ({
           kind: 'item',
           name: row.name,
+          displayName: rowName(row.name, row),
           wikiName: wikiNameForItem(row) ?? undefined,
           category:
             p.source === 'map'
@@ -512,7 +522,7 @@ function usePlayerPin(): MapPin | null {
     if (!px) return null; // in a dungeon / not overworld
     return {
       kind: 'player',
-      name: slot.player_game_data.character_name || 'Current location',
+      name: slot.player_game_data.character_name || t('Current location'),
       category: '',
       description: 'Your current position',
       status: 'You are here',
@@ -722,10 +732,12 @@ export function MapSection({ embedded = false }: { embedded?: boolean } = {}) {
                         size='sm'
                         className='rounded-md px-2.5 text-xs text-muted-foreground data-[state=on]:bg-background data-[state=on]:text-foreground data-[state=on]:shadow-sm'
                       >
-                        {SHORT_MAP_NAME[m.id] ?? m.name}
+                        {t(SHORT_MAP_NAME[m.id] ?? m.name)}
                         {count > 0 && (
                           <span
-                            title={`${count} selected pin${count === 1 ? '' : 's'} on this map`}
+                            title={t(
+                              `${count} selected pin${count === 1 ? '' : 's'} on this map`,
+                            )}
                             className={cn(
                               'ml-1.5 rounded-full px-1.5 py-px text-[10px] font-semibold tabular-nums',
                               m.id === activeMapId
@@ -750,13 +762,9 @@ export function MapSection({ embedded = false }: { embedded?: boolean } = {}) {
                   onClick={() => setActiveMapId(id)}
                 >
                   <MapPinGlyph className='size-3.5 text-amber-400' filled />
-                  {count} pin{count === 1 ? '' : 's'} on{' '}
-                  {SHORT_MAP_NAME[id] ??
-                    Option.getOrUndefined(
-                      Arr.findFirst(manifest.maps, (m) => m.id === id),
-                    )?.name ??
-                    id}{' '}
-                  — switch
+                  {t(
+                    `${count} pin${count === 1 ? '' : 's'} on ${SHORT_MAP_NAME[id] ?? Option.getOrUndefined(Arr.findFirst(manifest.maps, (m) => m.id === id))?.name ?? id} — switch`,
+                  )}
                 </Button>
               ))}
             </div>
@@ -780,19 +788,19 @@ export function MapSection({ embedded = false }: { embedded?: boolean } = {}) {
                 events). */}
             <div
               className='absolute right-3 bottom-12 z-[1000]'
-              title={
+              title={t(
                 !slotConnected
                   ? 'Connect a save to center on your character'
                   : playerPin
                     ? 'Center the map on your character'
-                    : 'Your character is in an interior (dungeon/cave) we can’t place on the world map yet'
-              }
+                    : 'Your character is in an interior (dungeon/cave) we can’t place on the world map yet',
+              )}
             >
               <Button
                 variant='outline'
                 size='icon'
                 className={OVERLAY_BUTTON}
-                aria-label='Center the map on your character'
+                aria-label={t('Center the map on your character')}
                 disabled={!playerPin}
                 onClick={() => {
                   if (!playerPin) return;

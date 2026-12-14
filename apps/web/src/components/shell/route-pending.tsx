@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Spinner } from '@/components/ui/spinner';
 
 /**
@@ -11,7 +12,7 @@ export function RoutePending() {
   return (
     <div className='flex min-h-[50vh] flex-1 flex-col items-center justify-center gap-3 text-muted-foreground'>
       <Spinner className='size-6' />
-      <span className='text-sm'>Loading…</span>
+      <span className='text-sm'>{t('Loading…')}</span>
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { LanguageButton } from '@/i18n/language';
+import { t } from '@/i18n/text';
 import { useLocation } from '@tanstack/react-router';
 import { Array as Arr, Order, Record as Rec, String as Str } from 'effect';
 
@@ -47,13 +49,14 @@ export function AppTopBar() {
 
       <div className='min-w-0 flex-1'>
         <h2 className='truncate text-lg font-semibold tracking-tight md:text-[22px]'>
-          {meta.title}
+          {t(meta.title)}
         </h2>
         <div className='truncate text-[13px] text-muted-foreground'>
-          {meta.sub}
+          {t(meta.sub)}
         </div>
       </div>
 
+      <LanguageButton />
       <DlcScopeControl />
 
       {/* Quick mobile actions. Full controls live in the sidebar Sheet (open via

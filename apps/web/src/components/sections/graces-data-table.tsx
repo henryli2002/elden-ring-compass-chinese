@@ -1,3 +1,5 @@
+import { bilingualNameFilter } from '../data-table/common-column-defs';
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 
 import { useDataTableData } from '@/lib/data-table-data';
@@ -42,13 +44,14 @@ export function GracesDataTable() {
   return (
     <Card className='flex min-h-0 w-full flex-1 flex-col'>
       <CardHeader className='shrink-0'>
-        <CardTitle>Sites of Grace</CardTitle>
+        <CardTitle>{t('Sites of Grace')}</CardTitle>
         <CardDescription>
-          Graces discovered across the Lands Between
+          {t('Graces discovered across the Lands Between')}
           <br />
           {litCount} / {scoped.length}
           <br />
-          {((litCount / scoped.length) * 100).toFixed(0)}% lit
+          {((litCount / scoped.length) * 100).toFixed(0)}
+          {t('% lit')}
         </CardDescription>
       </CardHeader>
       <CardContent className='flex min-h-0 flex-1 flex-col'>
@@ -64,11 +67,11 @@ const columns: Array<DataTableColumnDef<Grace>> = [
   commonPinColumnDef(columnHelper),
   commonAccessorColumnDef(columnHelper, 'id', 'ID', { size: 1 }),
   commonAccessorColumnDef(columnHelper, 'name', 'Name', {
-    filterFn: 'includesString',
+    filterFn: bilingualNameFilter,
     cell: renderNameCell,
   }),
   commonAccessorColumnDef(columnHelper, 'subtitle', 'Region', {
-    filterFn: 'includesString',
+    filterFn: bilingualNameFilter,
   }),
   commonAccessorColumnDef(columnHelper, 'on', 'Discovered'),
   realmColumnDef(columnHelper, (row) =>

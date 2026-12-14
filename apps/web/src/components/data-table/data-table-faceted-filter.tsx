@@ -1,3 +1,4 @@
+import { matches, category, t } from '@/i18n/text';
 import type { RowData } from '@tanstack/react-table';
 import { Array as Arr, Option } from 'effect';
 import { PlusCircle as PlusCircledIcon } from 'lucide-react';
@@ -57,6 +58,8 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
   // No `Subscribe` needed despite the `column.get*` reads: the toolbar rebuilds
   // `options` every render and re-renders per table state change (fresh `table`
   // ref), so this component's props always change identity alongside the state.
+  const displayLabel = (label: string) =>
+    column?.id === 'Category' ? category(label) : t(label);
   const facets = column?.getFacetedUniqueValues();
   // The filter value is an `Array<value>` (faceted multi-select); anything else
   // (e.g. a stale value persisted by an older UI) selects nothing.
@@ -78,7 +81,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
   const triggerInner = (
     <>
       <PlusCircledIcon className='mr-2 size-4' />
-      {title}
+      {t(title)}
       {selectedValues.size > 0 && (
         <>
           <Separator orientation='vertical' className='mx-2 h-4' />
@@ -94,7 +97,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                 variant='secondary'
                 className='rounded-sm px-1 font-normal'
               >
-                {selectedValues.size} selected
+                {selectedValues.size} {t('selected')}
               </Badge>
             ) : (
               Arr.map(
@@ -107,7 +110,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                     key={optionKey(option)}
                     className='rounded-sm px-1 font-normal'
                   >
-                    {option.label}
+                    {displayLabel(option.label)}
                   </Badge>
                 ),
               )
@@ -130,7 +133,9 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
       const total = option.total ?? 0;
       return (
         <span
-          title={`${total} ${total === 1 ? 'item' : 'items'}, hidden by your other filters`}
+          title={t(
+            `${total} ${total === 1 ? 'item' : 'items'}, hidden by your other filters`,
+          )}
           className='ml-auto shrink-0 rounded border border-dashed px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground/70 tabular-nums'
         >
           {total}×
@@ -139,7 +144,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
     }
     return count !== undefined && count !== 0 ? (
       <span
-        title={`${count} ${count === 1 ? 'item' : 'items'}`}
+        title={t(`${count} ${count === 1 ? 'item' : 'items'}`)}
         className='ml-auto shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground tabular-nums'
       >
         {count}×
@@ -169,7 +174,9 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
               {option.icon && (
                 <option.icon className='mr-2 size-4 text-muted-foreground' />
               )}
-              <span className='min-w-0 flex-1 truncate'>{option.label}</span>
+              <span className='min-w-0 flex-1 truncate'>
+                {displayLabel(option.label)}
+              </span>
               {optionCount(option)}
             </DropdownMenuCheckboxItem>
           ))}
@@ -181,7 +188,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
                 onClick={clear}
                 className='justify-center text-center'
               >
-                Clear filters
+                {t('Clear filters')}
               </DropdownMenuItem>
             </>
           )}
@@ -199,7 +206,10 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
       onValueChange={(selected) =>
         setSelected(Arr.map(selected, (option) => option.value))
       }
-      itemToStringLabel={(option) => option.label}
+      filter={(entry, query) =>
+        matches(entry.label, query) || matches(displayLabel(entry.label), query)
+      }
+      itemToStringLabel={(option) => displayLabel(option.label)}
       itemToStringValue={(option) => option.label}
     >
       <ComboboxTrigger
@@ -212,15 +222,17 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
       {/* The default popup is as wide as its trigger — far too narrow behind a
           short "Map" button for place names — so give it a fixed width. */}
       <ComboboxContent align='start' className='w-72'>
-        <ComboboxInput showTrigger={false} placeholder={title} />
-        <ComboboxEmpty>No results found.</ComboboxEmpty>
+        <ComboboxInput showTrigger={false} placeholder={t(title)} />
+        <ComboboxEmpty>{t('No results found.')}</ComboboxEmpty>
         <ComboboxList>
           {(option: FacetOption) => (
             <ComboboxItem key={optionKey(option)} value={option}>
               {option.icon && (
                 <option.icon className='mr-2 size-4 text-muted-foreground' />
               )}
-              <span className='min-w-0 flex-1 truncate'>{option.label}</span>
+              <span className='min-w-0 flex-1 truncate'>
+                {displayLabel(option.label)}
+              </span>
               {optionCount(option)}
             </ComboboxItem>
           )}
@@ -233,7 +245,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
               className='w-full justify-center'
               onClick={clear}
             >
-              Clear filters
+              {t('Clear filters')}
             </Button>
           </div>
         )}

@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { MapPinGlyph } from '@/components/icons/map-pin-glyph';
 import { cn } from '@/lib/utils';
 
@@ -29,8 +30,8 @@ export function PinToggle({
   return (
     <button
       type='button'
-      aria-label={title}
-      title={title}
+      aria-label={t(title)}
+      title={t(title)}
       onClick={(e) => {
         e.stopPropagation();
         onToggle();
@@ -49,7 +50,7 @@ export function PinUnavailable() {
   return (
     <span
       className='inline-flex size-[30px] items-center justify-center'
-      title="No map data — can't be pinned"
+      title={t("No map data — can't be pinned")}
     >
       <span className='block h-0.5 w-2.5 rounded-sm bg-muted-foreground/35' />
     </span>

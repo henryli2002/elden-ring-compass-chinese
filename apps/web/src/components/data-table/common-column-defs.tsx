@@ -1,3 +1,5 @@
+import { matchesRow } from '@/i18n/text';
+import { t, rowName, category } from '@/i18n/text';
 import type { RowData } from '@tanstack/react-table';
 import { Subscribe } from '@tanstack/react-table';
 import { Array as Arr, Option, Predicate, Schema } from 'effect';
@@ -51,9 +53,9 @@ export const commonPinColumnDef = <T extends RowData>(
                 onToggle={() => {
                   table.toggleAllPageRowsSelected(!all);
                 }}
-                title={all ? 'Unpin this page' : 'Pin all on this page'}
+                title={t(all ? 'Unpin this page' : 'Pin all on this page')}
               />
-              <span className='sr-only'>Pin</span>
+              <span className='sr-only'>{t('Pin')}</span>
             </div>
           );
         }}
@@ -81,7 +83,7 @@ export const commonPinColumnDef = <T extends RowData>(
                 onToggle={() => {
                   row.toggleSelected(!on);
                 }}
-                title={on ? 'Remove pin' : 'Pin on map'}
+                title={t(on ? 'Remove pin' : 'Pin on map')}
               />
             </div>
           )}
@@ -107,7 +109,7 @@ export const commonWikiColumnDef = <T extends RowData>(
 ): DataTableColumnDef<T> =>
   columnHelper.display({
     id: 'wiki',
-    header: 'Wiki',
+    header: () => t('Wiki'),
     size: 56,
     enableResizing: false,
     enableHiding: true,
@@ -122,11 +124,13 @@ export const commonWikiColumnDef = <T extends RowData>(
               href={wikiPageUrl(name)}
               target='_blank'
               rel='noreferrer'
-              title={`${name} — Elden Ring Wiki`}
+              title={t(`${name} — Elden Ring Wiki`)}
               className='text-muted-foreground hover:text-foreground'
             >
               <ExternalLinkIcon className='size-3.5' />
-              <span className='sr-only'>{name} on the Elden Ring Wiki</span>
+              <span className='sr-only'>
+                {t(name)} {t('on the Elden Ring Wiki')}
+              </span>
             </a>
           )}
         </div>
@@ -221,7 +225,7 @@ export const renderNameCell = <
   row: DataTableRow<T>;
 }) => (
   <div className='flex items-center gap-1.5'>
-    <span>{row.original.name}</span>
+    <span>{rowName(row.original.name, row.original)}</span>
     {row.original.isDlc && <DlcTag />}
   </div>
 );
@@ -253,8 +257,23 @@ export const commonAccessorColumnDef = <T extends RowData>(
         ) : (
           Option.getOrUndefined(encodeJsonOption(value))
         );
-      return <div>{renderValue}</div>;
+      return (
+        <div>
+          {(label === 'Name' || label === 'Summon Name') &&
+          typeof renderValue === 'string'
+            ? rowName(renderValue, cell.row.original, label === 'Summon Name')
+            : label === 'Category' && typeof renderValue === 'string'
+              ? category(renderValue)
+              : t(renderValue)}
+        </div>
+      );
     },
     filterFn: defaultFacetedFilterFn,
     ...overrides,
   });
+
+export function bilingualNameFilter<T extends RowData>(
+  row: DataTableRow<T>, columnId: string, query: unknown,
+) {
+  return matchesRow(row.getValue(columnId),row.original,String(query ?? ''),columnId==='Summon Name');
+}

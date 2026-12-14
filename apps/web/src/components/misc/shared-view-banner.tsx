@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { useAtomSet } from '@effect/atom-react';
 import { useNavigate } from '@tanstack/react-router';
 import { EyeIcon, UploadIcon } from 'lucide-react';
@@ -36,7 +37,8 @@ export function SharedViewBanner() {
       <div className='flex items-center gap-2'>
         <EyeIcon className='size-5' />
         <span className='font-medium'>
-          Viewing <strong>{characterName}</strong>&apos;s shared progression
+          {t('Viewing')} <strong>{characterName}</strong>
+          {t("'s shared progression")}
         </span>
       </div>
       <Button
@@ -46,7 +48,7 @@ export function SharedViewBanner() {
         onClick={handleLoadOwn}
       >
         <UploadIcon className='size-4' />
-        Load your own
+        {t('Load your own')}
       </Button>
     </div>
   );

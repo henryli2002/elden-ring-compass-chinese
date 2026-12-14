@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 import type { ReactNode } from 'react';
 
@@ -56,7 +57,7 @@ export function QuestDetail({
     <Card className='gap-5'>
       <CardHeader className='gap-2'>
         <div className='flex flex-wrap items-center gap-x-3 gap-y-1.5'>
-          <h2 className='text-xl font-semibold'>{quest.npc}</h2>
+          <h2 className='text-xl font-semibold'>{t(quest.npc)}</h2>
           {quest.isDlc && <DlcTag />}
           {connected && <OutcomeChip outcome={outcome} />}
           <span className='ml-auto'>
@@ -64,16 +65,16 @@ export function QuestDetail({
           </span>
         </div>
         <p className='max-w-prose text-sm text-muted-foreground'>
-          {quest.blurb}
+          {t(quest.blurb)}
         </p>
         {connected && progress.total > 0 && (
           <Progress
             value={Math.round((progress.done / progress.total) * 100)}
-            aria-label='Questline progress'
+            aria-label={t('Questline progress')}
             className='max-w-xs items-center gap-2'
           >
             <span className='order-last text-xs whitespace-nowrap text-muted-foreground'>
-              {progress.done} of {progress.total} steps
+              {progress.done} {t('of')} {progress.total} {t('steps')}
             </span>
           </Progress>
         )}
@@ -81,15 +82,19 @@ export function QuestDetail({
 
       <CardContent className='flex flex-col gap-4'>
         {connected && Outcome.$is('LockedOut')(outcome) && (
-          <Note tone='danger' title='This questline can’t be finished'>
-            {outcome.reason}
-            {outcome.step !== undefined &&
-              ` — “${stepLabel(quest, outcome.step)}” can no longer happen.`}
+          <Note tone='danger' title={t('This questline can’t be finished')}>
+            {t(outcome.reason)}
+            {t(
+              outcome.step !== undefined &&
+                ` — “${stepLabel(quest, outcome.step)}” can no longer happen.`,
+            )}
           </Note>
         )}
         {connected && hostile && (
-          <Note tone='next' title={`${quest.npc} is hostile`}>
-            Absolve the sin at the Church of Vows to continue the questline.
+          <Note tone='next' title={t(`${quest.npc} is hostile`)}>
+            {t(
+              'Absolve the sin at the Church of Vows to continue the questline.',
+            )}
           </Note>
         )}
         <RewardsSection progress={progress} connected={connected} />
@@ -115,7 +120,7 @@ function Note({
         TONE[tone],
       )}
     >
-      <span className='text-sm font-semibold'>{title}</span>
+      <span className='text-sm font-semibold'>{t(title)}</span>
       <span className='text-sm text-foreground/80'>{children}</span>
     </div>
   );

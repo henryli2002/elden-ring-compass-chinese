@@ -1,3 +1,4 @@
+import { matches, t } from '@/i18n/text';
 import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -47,7 +48,8 @@ export function ComboboxSelect({
       items={items}
       value={selected}
       onValueChange={(item) => setValue(item?.value)}
-      itemToStringLabel={(item) => item.label}
+      filter={(entry, query) => matches(entry.label, query)}
+      itemToStringLabel={(item) => t(item.label)}
       itemToStringValue={(item) => item.label}
     >
       <ComboboxTrigger
@@ -55,19 +57,24 @@ export function ComboboxSelect({
           <Button
             variant='outline'
             role='combobox'
-            className={cn('justify-between font-normal', triggerButtonClassName)}
+            className={cn(
+              'justify-between font-normal',
+              triggerButtonClassName,
+            )}
           />
         }
       >
-        <span className='truncate'>{selected ? selected.label : placeholder}</span>
+        <span className='truncate'>
+          {t(selected ? selected.label : placeholder)}
+        </span>
       </ComboboxTrigger>
       <ComboboxContent className={popoverContentClassName}>
-        <ComboboxInput showTrigger={false} placeholder={placeholder} />
-        <ComboboxEmpty>{emptyLabel}</ComboboxEmpty>
+        <ComboboxInput showTrigger={false} placeholder={t(placeholder)} />
+        <ComboboxEmpty>{t(emptyLabel)}</ComboboxEmpty>
         <ComboboxList>
           {(item: Item) => (
             <ComboboxItem key={item.value} value={item}>
-              {item.dropDownItem ?? item.label}
+              {t(item.dropDownItem ?? item.label)}
             </ComboboxItem>
           )}
         </ComboboxList>

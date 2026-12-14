@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import type { ReactTable, RowData } from '@tanstack/react-table';
 import { Array as Arr, Option, Predicate } from 'effect';
 import { X as Cross2Icon } from 'lucide-react';
@@ -36,7 +37,7 @@ export function DataTableToolbar<TData extends RowData>({
     <div className='flex items-center justify-between'>
       <div className='mr-10 flex flex-1 flex-wrap items-center gap-2'>
         <Input
-          placeholder='Search'
+          placeholder={t('Search')}
           value={
             (table.getColumn('Name')?.getFilterValue() as string | undefined) ??
             ''
@@ -105,7 +106,7 @@ export function DataTableToolbar<TData extends RowData>({
             }}
             className='h-8 px-2 lg:px-3'
           >
-            Reset
+            {t('Reset')}
             <Cross2Icon className='ml-2 size-4' />
           </Button>
         )}

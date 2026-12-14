@@ -1,3 +1,4 @@
+import { matchesRow, rowName, t } from '@/i18n/text';
 import { itemIconThumbUrl, itemIconUrl } from '@elden-ring-compass/data/images';
 import { Array as Arr, Order, Predicate, String as Str } from 'effect';
 import { useMemo, useState } from 'react';
@@ -105,8 +106,7 @@ export function WeaponArTable({
         : Arr.filter(
             selected,
             (r) =>
-              Str.includes(query)(Str.toLowerCase(r.name)) ||
-              Str.includes(query)(String(r.id)),
+              matchesRow(r.name, r, query) || Str.includes(query)(String(r.id)),
           );
 
     // Default order = highest AR first ("best weapon for your build").
@@ -147,11 +147,11 @@ export function WeaponArTable({
   return (
     <Card className='w-full'>
       <CardHeader>
-        <CardTitle>Weapon AR Calculator</CardTitle>
+        <CardTitle>{t('Weapon AR Calculator')}</CardTitle>
         <CardDescription>
-          {rows.length} {ownedOnly ? 'owned armaments' : 'weapons'} ranked by
-          Attack Rating at the target attributes
-          {archetype && relevantOnly ? ` · fits ${archetype.label}` : ''}.
+          {rows.length} {t(ownedOnly ? 'owned armaments' : 'weapons')}{' '}
+          {t('ranked by Attack Rating at the target attributes')}
+          {t(archetype && relevantOnly ? ` · fits ${archetype.label}` : '')}.
         </CardDescription>
       </CardHeader>
       <CardContent className='space-y-5'>
@@ -159,7 +159,9 @@ export function WeaponArTable({
         <div className='flex flex-wrap items-end gap-4'>
           <div className='flex w-44 flex-col gap-1'>
             <Label className='text-[11px] text-muted-foreground'>
-              Upgrade +{upgrade} · somber +{somberUpgrade}
+              {t('Upgrade +')}
+              {upgrade} {t('· somber +')}
+              {somberUpgrade}
             </Label>
             <Slider
               min={0}
@@ -172,7 +174,7 @@ export function WeaponArTable({
           </div>
           <Input
             className='max-w-xs'
-            placeholder='Search weapons by name or id…'
+            placeholder={t('Search weapons by name or id…')}
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
@@ -185,7 +187,7 @@ export function WeaponArTable({
                 setTwoHanding(c);
               }}
             />
-            Two-handed
+            {t('Two-handed')}
           </Label>
           {archetype && (
             <Label className='flex items-center gap-2 text-sm'>
@@ -195,7 +197,7 @@ export function WeaponArTable({
                   setRelevantOnly(c);
                 }}
               />
-              Fits {archetype.label}
+              {t('Fits')} {t(archetype.label)}
             </Label>
           )}
           <Label className='flex items-center gap-2 text-sm'>
@@ -206,7 +208,7 @@ export function WeaponArTable({
                 setShowVariants(c);
               }}
             />
-            Show every affinity
+            {t('Show every affinity')}
           </Label>
           {hasSave && (
             <Label className='flex items-center gap-2 text-sm'>
@@ -216,16 +218,16 @@ export function WeaponArTable({
                   setOwnedOnly(c);
                 }}
               />
-              Only weapons I own
+              {t('Only weapons I own')}
             </Label>
           )}
         </div>
 
         {!ownedOnly && !showVariants && (
           <p className='text-[11px] text-muted-foreground'>
-            Showing the best-scaling affinity per weapon for your stats.
-            Two-handing adds 50% Str. Weapons you can&apos;t wield (unmet
-            requirements) keep a −40% penalty in their AR.
+            {t(
+              "Showing the best-scaling affinity per weapon for your stats. Two-handing adds 50% Str. Weapons you can't wield (unmet requirements) keep a −40% penalty in their AR.",
+            )}
           </p>
         )}
 
@@ -241,7 +243,7 @@ const columnHelper = createAppColumnHelper<RatedWeapon>();
 // nested component). Mirrors the inventory tables' icon column.
 const iconColumn = columnHelper.display({
   id: 'icon',
-  header: 'Icon',
+  header: () => t('Icon'),
   // The icon is a fixed 40px (`size-10`) image; give the column a real width so
   // the virtualized grid layout (fixed `getSize()` widths) doesn't clip it.
   size: 56,
@@ -250,7 +252,7 @@ const iconColumn = columnHelper.display({
     <TooltipImg
       imgSrc={itemIconUrl(cell.row.original.icon) ?? ''}
       thumbSrc={itemIconThumbUrl(cell.row.original.icon)}
-      alt={cell.row.original.name}
+      alt={rowName(cell.row.original.name, cell.row.original)}
     />
   ),
   enableHiding: true,

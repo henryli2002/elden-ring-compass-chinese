@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr, Schema } from 'effect';
 
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -32,12 +33,14 @@ function DlcStatus({ started }: { started: boolean }) {
             started ? 'bg-primary' : 'bg-muted-foreground/40',
           )}
         />
-        SotE {started ? 'entered' : 'not started'}
+        {t('SotE')} {t(started ? 'entered' : 'not started')}
       </TooltipTrigger>
       <TooltipContent className='max-w-64'>
-        {started
-          ? 'This character has entered the Land of Shadow.'
-          : 'This character hasn’t entered the Land of Shadow. The save can’t tell whether the DLC is owned — only whether it has been started.'}
+        {t(
+          started
+            ? 'This character has entered the Land of Shadow.'
+            : 'This character hasn’t entered the Land of Shadow. The save can’t tell whether the DLC is owned — only whether it has been started.',
+        )}
       </TooltipContent>
     </Tooltip>
   );
@@ -53,7 +56,7 @@ export function DlcScopeControl() {
     <div className='flex shrink-0 items-center gap-2'>
       {started !== undefined && <DlcStatus started={started} />}
       <ToggleGroup
-        aria-label='Content shown'
+        aria-label={t('Content shown')}
         variant='outline'
         size='sm'
         value={[scope]}
@@ -66,12 +69,14 @@ export function DlcScopeControl() {
           <ToggleGroupItem
             key={o.value}
             value={o.value}
-            title={`${DLC_SCOPE_LABEL[o.value]}${
-              isAutomatic && o.value === scope ? ' (from your save)' : ''
-            }`}
+            title={t(
+              `${DLC_SCOPE_LABEL[o.value]}${
+                isAutomatic && o.value === scope ? ' (from your save)' : ''
+              }`,
+            )}
             className='px-2 text-xs aria-pressed:border-primary/60 aria-pressed:bg-primary/10 aria-pressed:text-foreground'
           >
-            {o.label}
+            {t(o.label)}
           </ToggleGroupItem>
         ))}
       </ToggleGroup>

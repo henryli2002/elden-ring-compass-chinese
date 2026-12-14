@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
 /**
@@ -24,7 +25,7 @@ export function TooltipImg({
           decoding='async'
           className='size-10'
           src={thumbSrc ?? imgSrc}
-          alt={alt}
+          alt={t(alt)}
         />
       </TooltipTrigger>
       <TooltipContent>
@@ -35,7 +36,7 @@ export function TooltipImg({
           fetchPriority='high'
           className='size-64'
           src={imgSrc}
-          alt={alt}
+          alt={t(alt)}
         />
       </TooltipContent>
     </Tooltip>

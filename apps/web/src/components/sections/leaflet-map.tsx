@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr, Match, Record as Rec, String as Str } from 'effect';
 
 /**
@@ -30,6 +31,7 @@ import { ExternalLinkIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   MapContainer,
+  ZoomControl,
   Marker,
   Popup,
   Tooltip,
@@ -51,6 +53,7 @@ type PinKind = 'grace' | 'boss' | 'item' | 'player' | 'bloodstain';
 export interface MapPin {
   kind: PinKind;
   name: string;
+  displayName?: string;
   category: string;
   description: string;
   master: string;
@@ -282,9 +285,11 @@ const bloodstainRecoveredIcon = divIcon({
 function PinTooltipBody({ pin }: { pin: MapPin }) {
   return (
     <span>
-      <strong>{pin.name}</strong>
+      <strong>
+        {pin.displayName ?? (pin.kind === 'player' ? pin.name : t(pin.name))}
+      </strong>
       {pin.status !== undefined && pin.status !== '' && (
-        <span className='opacity-70'> · {pin.status}</span>
+        <span className='opacity-70'> · {t(pin.status)}</span>
       )}
     </span>
   );
@@ -315,16 +320,18 @@ function PinPopupBody({ pin }: { pin: MapPin }) {
   );
   return (
     <div className='space-y-1 select-text'>
-      <strong className='block'>{pin.name}</strong>
+      <strong className='block'>
+        {pin.displayName ?? (pin.kind === 'player' ? pin.name : t(pin.name))}
+      </strong>
 
       {pin.kind === 'boss' && (
         <>
           {pin.badges && pin.badges.length > 0 && (
             <p className='text-[11px] opacity-70'>
-              {Arr.join(pin.badges, ' · ')}
+              {t(Arr.join(pin.badges, ' · '))}
             </p>
           )}
-          {pin.area !== undefined && pin.area !== '' && <p>{pin.area}</p>}
+          {pin.area !== undefined && pin.area !== '' && <p>{t(pin.area)}</p>}
           {pin.reward && (
             <p className='flex items-center gap-1.5'>
               {pin.reward.iconUrl !== undefined &&
@@ -335,7 +342,7 @@ function PinPopupBody({ pin }: { pin: MapPin }) {
                     className='size-5 shrink-0'
                   />
                 )}
-              <span>{pin.reward.name}</span>
+              <span>{t(pin.reward.name)}</span>
             </p>
           )}
         </>
@@ -343,37 +350,48 @@ function PinPopupBody({ pin }: { pin: MapPin }) {
 
       {pin.kind === 'grace' && (
         <>
-          <p className='opacity-80'>Site of Grace</p>
-          {pin.area !== undefined && pin.area !== '' && <p>{pin.area}</p>}
+          <p className='opacity-80'>{t('Site of Grace')}</p>
+          {pin.area !== undefined && pin.area !== '' && <p>{t(pin.area)}</p>}
         </>
       )}
 
       {pin.kind === 'item' && (
         <>
           {pin.sourceLabel !== undefined && pin.sourceLabel !== '' && (
-            <p className='opacity-80'>{pin.sourceLabel}</p>
+            <p className='opacity-80'>{t(pin.sourceLabel)}</p>
           )}
-          {pin.chancePct !== undefined && <p>{pin.chancePct}% drop</p>}
-          {pin.quantity !== undefined && <p>Owned: {pin.quantity}</p>}
+          {pin.chancePct !== undefined && (
+            <p>
+              {pin.chancePct}
+              {t('% drop')}
+            </p>
+          )}
+          {pin.quantity !== undefined && (
+            <p>
+              {t('Owned:')} {pin.quantity}
+            </p>
+          )}
           {pin.locationCount !== undefined && pin.locationCount > 1 && (
-            <p className='opacity-70'>{pin.locationCount} locations on map</p>
+            <p className='opacity-70'>
+              {pin.locationCount} {t('locations on map')}
+            </p>
           )}
         </>
       )}
 
       {pin.kind === 'player' && (
-        <p className='opacity-80'>Your current position</p>
+        <p className='opacity-80'>{t('Your current position')}</p>
       )}
 
       {pin.kind === 'bloodstain' &&
         pin.description !== undefined &&
-        pin.description !== '' && <p>{pin.description}</p>}
+        pin.description !== '' && <p>{t(pin.description)}</p>}
 
       {pin.status !== undefined &&
         pin.status !== '' &&
         pin.kind !== 'bloodstain' &&
         pin.kind !== 'player' && (
-          <p className='text-[11px] font-medium opacity-80'>{pin.status}</p>
+          <p className='text-[11px] font-medium opacity-80'>{t(pin.status)}</p>
         )}
 
       {/* Link-only — the wiki forbids scraping its content. */}
@@ -384,7 +402,7 @@ function PinPopupBody({ pin }: { pin: MapPin }) {
           rel='noreferrer'
           className='flex w-fit items-center gap-1 text-[11px]'
         >
-          Elden Ring Wiki <ExternalLinkIcon className='size-3' />
+          {t('Elden Ring Wiki')} <ExternalLinkIcon className='size-3' />
         </a>
       )}
 
@@ -411,6 +429,7 @@ function MarkerLayer({ pins, zoom }: { pins: MapPin[]; zoom: number }) {
       {Arr.map(unique, (pin) => (
         <Marker
           key={pinKey(pin)}
+          alt={pin.displayName ?? t(pin.name)}
           position={map.unproject([pin.px, pin.py], zoom)}
           icon={pinIcon(pin.category, pin.discovered)}
         >
@@ -443,6 +462,13 @@ function MapStatusReadout({ zoom }: { zoom: number }) {
   };
   const [info, setInfo] = useState(read);
   useMapEvents({
+    popupopen: ({ popup }) => {
+      const close = popup
+        .getElement()
+        ?.querySelector('.leaflet-popup-close-button');
+      close?.setAttribute('aria-label', t('Close'));
+      close?.setAttribute('title', t('Close'));
+    },
     move: () => setInfo(read()),
     zoom: () => setInfo(read()),
   });
@@ -606,9 +632,11 @@ export default function LeafletMap({
       zoomDelta={0.25}
       center={[0, 0]}
       zoom={2}
+      zoomControl={false}
       attributionControl={false}
       style={{ height: '100%', width: '100%', background: '#0a0a0a' }}
     >
+      <ZoomControl zoomInTitle={t('Zoom in')} zoomOutTitle={t('Zoom out')} />
       <MapBody
         manifest={manifest}
         activeMapId={activeMapId}

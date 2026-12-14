@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { useAtomValue } from '@effect/atom-react';
 import { GAME_VERSION } from '@elden-ring-compass/data';
 import { Link, useHydrated, useLocation } from '@tanstack/react-router';
@@ -126,9 +127,11 @@ export function AppSidebar() {
           </span>
           <div className='min-w-0 leading-tight group-data-[collapsible=icon]:hidden'>
             <h1 className='truncate text-sm font-bold tracking-tight'>
-              Elden Ring Compass
+              {t('Elden Ring Compass')}
             </h1>
-            <p className='text-[11px] text-muted-foreground'>Save Parser</p>
+            <p className='text-[11px] text-muted-foreground'>
+              {t('Save Parser')}
+            </p>
           </div>
           <DarkModeToggle
             size='icon-sm'
@@ -140,7 +143,7 @@ export function AppSidebar() {
       <SidebarContent>
         {/* Primary nav */}
         <SidebarGroup>
-          <SidebarGroupLabel>Explore</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('Explore')}</SidebarGroupLabel>
           <SidebarMenu>
             {Arr.map(NAV, (item) => {
               const Icon = item.icon;
@@ -168,7 +171,7 @@ export function AppSidebar() {
                       render={
                         <SidebarMenuButton
                           isActive={sectionActive}
-                          tooltip={item.label}
+                          tooltip={t(item.label)}
                           // Collapsed rail: navigate to the section (the parent
                           // route redirects to its default sub-route) since the
                           // sub-menu can't expand. Expanded: plain toggle.
@@ -181,7 +184,7 @@ export function AppSidebar() {
                       }
                     >
                       <Icon />
-                      <span>{item.label}</span>
+                      <span>{t(item.label)}</span>
                       <ChevronRightIcon className='ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90 group-data-[collapsible=icon]:hidden' />
                     </CollapsibleTrigger>
                     <CollapsibleContent>
@@ -200,7 +203,7 @@ export function AppSidebar() {
                                 />
                               }
                             >
-                              <span>{child.label}</span>
+                              <span>{t(child.label)}</span>
                               <Spinner className='ml-auto hidden size-3.5 group-data-transitioning/navlink:block' />
                             </SidebarMenuSubButton>
                           </SidebarMenuSubItem>
@@ -215,7 +218,7 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.to}>
                   <SidebarMenuButton
                     isActive={sectionActive}
-                    tooltip={item.label}
+                    tooltip={t(item.label)}
                     render={
                       <Link
                         to={item.to}
@@ -225,10 +228,10 @@ export function AppSidebar() {
                     }
                   >
                     <NavIcon icon={Icon} />
-                    <span>{item.label}</span>
+                    <span>{t(item.label)}</span>
                     {item.preview === true && (
                       <span className='ml-auto text-[10px] font-semibold tracking-wide text-muted-foreground/80 uppercase group-data-[collapsible=icon]:hidden'>
-                        Preview
+                        {t('Preview')}
                       </span>
                     )}
                   </SidebarMenuButton>
@@ -245,42 +248,44 @@ export function AppSidebar() {
               <SidebarMenuButton
                 size='sm'
                 isActive={pathname === '/credits'}
-                tooltip='Acknowledgments'
+                tooltip={t('Acknowledgments')}
                 render={<Link to='/credits' className='group/navlink' />}
               >
                 <NavIcon icon={HandshakeIcon} />
-                <span>Acknowledgments</span>
+                <span>{t('Acknowledgments')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 size='sm'
-                tooltip='Open source on GitHub'
+                tooltip={t('Open source on GitHub')}
                 render={
                   <a
                     href={REPO_URL}
                     target='_blank'
                     rel='noreferrer'
-                    aria-label='Open source on GitHub'
+                    aria-label={t('Open source on GitHub')}
                   />
                 }
               >
                 <GithubIcon />
-                <span>Open source on GitHub</span>
+                <span>{t('Open source on GitHub')}</span>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
           <p
             className='px-2 pt-1.5 text-center text-[10.5px] text-muted-foreground/70 group-data-[collapsible=icon]:hidden'
-            title={
+            title={t(
               GAME_VERSION !== null && GAME_VERSION !== ''
                 ? `Game data extracted from eldenring.exe v${GAME_VERSION} (executable build version)`
-                : 'Game version could not be determined'
-            }
+                : 'Game version could not be determined',
+            )}
           >
-            {GAME_VERSION !== null && GAME_VERSION !== ''
-              ? `Game data · v${prettyVersion(GAME_VERSION)}`
-              : 'Game data · version unknown'}
+            {t(
+              GAME_VERSION !== null && GAME_VERSION !== ''
+                ? `Game data · v${prettyVersion(GAME_VERSION)}`
+                : 'Game data · version unknown',
+            )}
           </p>
         </SidebarGroup>
       </SidebarContent>
@@ -312,14 +317,18 @@ export function AppSidebar() {
                 </span>
               )}
               <span className='font-semibold'>
-                {isSample ? 'Sample save' : isShared ? 'Shared link' : 'Live'}
+                {t(
+                  isSample ? 'Sample save' : isShared ? 'Shared link' : 'Live',
+                )}
               </span>
               <span className='truncate text-muted-foreground'>
-                {isSample
-                  ? '· demo data'
-                  : isShared
-                    ? '· read-only'
-                    : '· synced'}
+                {t(
+                  isSample
+                    ? '· demo data'
+                    : isShared
+                      ? '· read-only'
+                      : '· synced',
+                )}
               </span>
               <DisconnectButton className='-mr-1 ml-auto size-6 text-muted-foreground hover:text-foreground' />
             </div>
@@ -334,10 +343,14 @@ export function AppSidebar() {
               </Avatar>
               <div className='min-w-0 leading-tight'>
                 <div className='truncate text-[13px] font-semibold'>
-                  {loadingSave ? 'Loading save…' : 'No save loaded'}
+                  {t(loadingSave ? 'Loading save…' : 'No save loaded')}
                 </div>
                 <div className='truncate text-[11px] text-muted-foreground'>
-                  {loadingSave ? 'Parsing your character' : 'Browsing as guest'}
+                  {t(
+                    loadingSave
+                      ? 'Parsing your character'
+                      : 'Browsing as guest',
+                  )}
                 </div>
               </div>
             </div>
@@ -347,7 +360,7 @@ export function AppSidebar() {
               <ConnectSaveButton className='w-full justify-center group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0!'>
                 <FileCheckIcon />
                 <span className='group-data-[collapsible=icon]:hidden'>
-                  Connect a save
+                  {t('Connect a save')}
                 </span>
               </ConnectSaveButton>
             )}

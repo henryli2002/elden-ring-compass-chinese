@@ -1,3 +1,5 @@
+import { bilingualNameFilter } from '../data-table/common-column-defs';
+import { t } from '@/i18n/text';
 import { BOSSES, eventFlagOffset } from '@elden-ring-compass/data';
 import { Array as Arr } from 'effect';
 import { useMemo } from 'react';
@@ -79,7 +81,7 @@ const renderRewardCell = ({ row }: { row: DataTableRow<BossRow> }) =>
             className='size-6 shrink-0'
           />
         )}
-      <span className='text-xs'>{row.original.reward}</span>
+      <span className='text-xs'>{t(row.original.reward)}</span>
     </div>
   ) : (
     <span className='text-muted-foreground'>—</span>
@@ -148,7 +150,7 @@ export function BossesDataTable() {
     const cols: Array<DataTableColumnDef<BossRow>> = [
       commonPinColumnDef(helper),
       commonAccessorColumnDef(helper, 'name', 'Name', {
-        filterFn: 'includesString',
+        filterFn: bilingualNameFilter,
         cell: renderNameCell,
       }),
       commonWikiColumnDef(helper, (r) => wikiNameForBoss(r.name)),
@@ -180,13 +182,17 @@ export function BossesDataTable() {
   return (
     <Card className='w-full'>
       <CardHeader>
-        <CardTitle>All Bosses</CardTitle>
+        <CardTitle>{t('All Bosses')}</CardTitle>
         <CardDescription>
-          {connected
-            ? `${defeatedCount} / ${scoped.length} - (${Math.round((defeatedCount / scoped.length) * 100)}% defeated)`
-            : `${scoped.length} bosses in the game`}
-          {' · '}filter by name, realm, map, content, category or reward, then
-          tap the pin to drop a boss on the map.
+          {t(
+            connected
+              ? `${defeatedCount} / ${scoped.length} - (${Math.round((defeatedCount / scoped.length) * 100)}% defeated)`
+              : `${scoped.length} bosses in the game`,
+          )}
+          {' · '}
+          {t(
+            'filter by name, realm, map, content, category or reward, then tap the pin to drop a boss on the map.',
+          )}
         </CardDescription>
       </CardHeader>
       <CardContent>

@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr, Option, String as Str } from 'effect';
 import { ChevronRightIcon, MapPinIcon } from 'lucide-react';
 
@@ -152,7 +153,7 @@ function StepRow({ step, ctx }: { step: Step; ctx: TimelineContext }) {
             later && 'text-muted-foreground/80',
           )}
         >
-          {step.label}
+          {t(step.label)}
         </span>
         <StepRewardChips
           rewards={ctx.rewardsByStep.get(step.id) ?? []}
@@ -167,29 +168,35 @@ function StepRow({ step, ctx }: { step: Step; ctx: TimelineContext }) {
                 : 'text-muted-foreground',
             )}
           >
-            {hint}
+            {t(hint)}
           </span>
         )}
         {!done && where !== undefined && (
           <span className='flex items-center gap-1 text-xs text-muted-foreground'>
             <MapPinIcon className='size-3 shrink-0' />
-            {where}
-            {step.reload === true && ' · then rest at a grace'}
+            {t(where)}
+            {t(step.reload === true && ' · then rest at a grace')}
           </span>
         )}
         {!done && Option.isSome(deadline) && (
           <span className='text-xs text-amber-700 dark:text-amber-300'>
-            Do this{' '}
-            {Str.uncapitalize(
-              beforePhrase(deadline.value.before, deadline.value.gate),
+            {t('Do this')}{' '}
+            {t(
+              Str.uncapitalize(
+                beforePhrase(deadline.value.before, deadline.value.gate),
+              ),
             )}
-            {deadline.value.stakes === 'questline'
-              ? ', or the questline can’t be finished.'
-              : `, or you’ll miss: ${deadline.value.reward ?? 'a side reward'}.`}
+            {t(
+              deadline.value.stakes === 'questline'
+                ? ', or the questline can’t be finished.'
+                : `, or you’ll miss: ${deadline.value.reward ?? 'a side reward'}.`,
+            )}
           </span>
         )}
         {!done && step.note !== undefined && (
-          <span className='text-xs text-muted-foreground/80'>{step.note}</span>
+          <span className='text-xs text-muted-foreground/80'>
+            {t(step.note)}
+          </span>
         )}
       </div>
     </li>
@@ -244,9 +251,12 @@ function DetourBlock({
           <ChevronRightIcon className='mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]:rotate-90' />
           <span className='flex min-w-0 flex-col gap-0.5'>
             <span className='text-sm'>
-              <span className='text-muted-foreground'>Optional:</span>{' '}
-              {detour.label}
-              <span className='text-muted-foreground'> — {detour.reward}</span>
+              <span className='text-muted-foreground'>{t('Optional:')}</span>{' '}
+              {t(detour.label)}
+              <span className='text-muted-foreground'>
+                {' '}
+                — {t(detour.reward)}
+              </span>
             </span>
             {status !== '' && (
               <span
@@ -259,7 +269,7 @@ function DetourBlock({
                       : 'text-amber-700/90 dark:text-amber-300/90',
                 )}
               >
-                {status}
+                {t(status)}
               </span>
             )}
           </span>
@@ -296,7 +306,8 @@ function ChoiceBlock({
   return (
     <li className='flex flex-col gap-2 rounded-lg border border-border p-3'>
       <span className='text-sm'>
-        <span className='font-semibold'>Choose one:</span> {choice.label}
+        <span className='font-semibold'>{t('Choose one:')}</span>{' '}
+        {t(choice.label)}
       </span>
       <div className='flex flex-col gap-3'>
         {Arr.map(choice.paths, (p) => (
@@ -342,26 +353,26 @@ function PathOption({
       )}
     >
       <span className='text-sm'>
-        <span className='font-medium'>{path.label}</span>
+        <span className='font-medium'>{t(path.label)}</span>
         {path.ending !== undefined && (
           <span className='text-muted-foreground'>
             {' '}
-            — ending: {path.ending}
+            {t('— ending:')} {t(path.ending)}
           </span>
         )}
         {taken && (
           <span className='text-emerald-700 dark:text-emerald-300'>
             {' '}
-            · your choice
+            {t('· your choice')}
           </span>
         )}
         {notTaken && (
-          <span className='text-muted-foreground'> · not chosen</span>
+          <span className='text-muted-foreground'> {t('· not chosen')}</span>
         )}
       </span>
       {locks !== undefined && Arr.isReadonlyArrayNonEmpty(locks) && (
         <span className='text-xs text-amber-700 dark:text-amber-300'>
-          Closes off: {Arr.join(locks, ', ')}
+          {t('Closes off:')} {t(Arr.join(locks, ', '))}
         </span>
       )}
       {!notTaken && Arr.isReadonlyArrayNonEmpty(path.steps) && (

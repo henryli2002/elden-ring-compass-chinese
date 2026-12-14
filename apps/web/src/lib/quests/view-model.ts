@@ -1,3 +1,4 @@
+import { matches } from '../../i18n/text';
 import { GRACES } from '@elden-ring-compass/data';
 import {
   Array as Arr,
@@ -53,11 +54,7 @@ export const OUTCOME_KEYS: ReadonlyArray<OutcomeKey> = [
 /** Case-insensitive match on the NPC name (and the quest id, for links). */
 export const matchesSearch = (quest: Quest, query: string): boolean => {
   const q = Str.toLowerCase(Str.trim(query));
-  return (
-    q === '' ||
-    Str.includes(q)(Str.toLowerCase(quest.npc)) ||
-    Str.includes(q)(quest.id)
-  );
+  return q === '' || matches(quest.npc, q) || Str.includes(q)(quest.id);
 };
 
 // ── Wording ────────────────────────────────────────────────────────────────────────────────────
@@ -263,13 +260,16 @@ export const deadlineGroups = (
         const head = Arr.headNonEmpty(qs);
         const steps = Arr.sort(
           Arr.dedupeWith(
-            Arr.map(qs, ({ w }): DeadlineStep => ({
-              step: w.step,
-              label: w.stepLabel,
-              now: w.now,
-              stakes: w.stakes,
-              reward: w.reward,
-            })),
+            Arr.map(
+              qs,
+              ({ w }): DeadlineStep => ({
+                step: w.step,
+                label: w.stepLabel,
+                now: w.now,
+                stakes: w.stakes,
+                reward: w.reward,
+              }),
+            ),
             (a, b) => a.step === b.step,
           ),
           stepUrgency,

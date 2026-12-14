@@ -1,3 +1,4 @@
+import { rowName, t } from '@/i18n/text';
 /**
  * "Nearby items" — the glance-while-playing companion panel (see
  * docs/projects/complete/nearby-items.md). Lists item pickups around the
@@ -195,7 +196,7 @@ export function NearbyItemsPanel({
       )}
     >
       <div>
-        <PanelLabel>Nearby items</PanelLabel>
+        <PanelLabel>{t('Nearby items')}</PanelLabel>
         <div className='flex items-center gap-2.5'>
           <Slider
             min={MIN_RADIUS}
@@ -205,20 +206,23 @@ export function NearbyItemsPanel({
             onValueChange={(v) => {
               setRadius(Predicate.isNumber(v) ? v : (v[0] ?? DEFAULT_RADIUS));
             }}
-            aria-label='Search radius'
+            aria-label={t('Search radius')}
             className='flex-1'
           />
           <span className='w-12 shrink-0 text-right font-mono text-xs text-muted-foreground tabular-nums'>
-            {radius}m
+            {radius}
+            {t('m')}
           </span>
         </div>
         <div className='mt-2 flex items-center justify-between gap-2'>
           <label
             htmlFor='nearby-include-chance'
-            title='Include chance-based enemy drops (below 100%) — off shows only guaranteed pickups'
+            title={t(
+              'Include chance-based enemy drops (below 100%) — off shows only guaranteed pickups',
+            )}
             className='flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground select-none'
           >
-            % drops
+            {t('% drops')}
             <Switch
               id='nearby-include-chance'
               checked={includeChanceDrops}
@@ -227,10 +231,10 @@ export function NearbyItemsPanel({
           </label>
           <label
             htmlFor='nearby-include-owned'
-            title='Include items you already own'
+            title={t('Include items you already own')}
             className='flex cursor-pointer items-center gap-1.5 text-xs text-muted-foreground select-none'
           >
-            Owned
+            {t('Owned')}
             <Switch
               id='nearby-include-owned'
               checked={includeOwned}
@@ -242,23 +246,26 @@ export function NearbyItemsPanel({
 
       {!slotConnected ? (
         <p className='text-xs text-muted-foreground'>
-          Connect a save to see the item pickups around your character.
+          {t('Connect a save to see the item pickups around your character.')}
         </p>
       ) : !playerPin ? (
         <p className='text-xs text-muted-foreground'>
-          Your character is in an interior (dungeon/cave) we can’t place on the
-          world map, so there’s no position to search around.
+          {t(
+            'Your character is in an interior (dungeon/cave) we can’t place on the world map, so there’s no position to search around.',
+          )}
         </p>
       ) : entries.length === 0 ? (
         <p className='text-xs text-muted-foreground'>
-          Nothing {includeOwned ? 'placeable' : 'uncollected'} within{' '}
-          {deferredRadius}m. Try a wider radius.
+          {t(
+            `Nothing ${includeOwned ? 'placeable' : 'uncollected'} within ${deferredRadius}m. Try a wider radius.`,
+          )}
         </p>
       ) : (
         <>
           <p className='text-xs text-muted-foreground'>
-            {entries.length} item{entries.length === 1 ? '' : 's'} within{' '}
-            {deferredRadius}m — click to pin on the map.
+            {t(
+              `${entries.length} ${entries.length === 1 ? 'item' : 'items'} within ${deferredRadius}m — click to pin on the map.`,
+            )}
           </p>
           <div className='flex flex-col'>
             {Arr.map(shown, (e) => {
@@ -269,7 +276,7 @@ export function NearbyItemsPanel({
                 <button
                   key={e.key}
                   type='button'
-                  title={pinned ? 'Remove pin' : 'Pin on map'}
+                  title={t(pinned ? 'Remove pin' : 'Pin on map')}
                   className={cn(
                     'flex w-full cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-left text-sm hover:bg-muted',
                     pinned && 'bg-muted/60',
@@ -287,9 +294,11 @@ export function NearbyItemsPanel({
                     <span className='size-6 shrink-0' />
                   )}
                   <span className='min-w-0 flex-1'>
-                    <span className='block truncate'>{e.row.name}</span>
+                    <span className='block truncate'>
+                      {rowName(e.row.name, e.row)}
+                    </span>
                     <span className='block truncate text-[11px] text-muted-foreground'>
-                      {entryMeta(e)}
+                      {t(entryMeta(e))}
                     </span>
                   </span>
                   <MapPinGlyph
@@ -305,8 +314,8 @@ export function NearbyItemsPanel({
           </div>
           {entries.length > shown.length && (
             <p className='text-[11px] text-muted-foreground'>
-              +{entries.length - shown.length} more in range (closest {MAX_ROWS}{' '}
-              shown).
+              +{entries.length - shown.length} {t('more in range (closest')}{' '}
+              {MAX_ROWS} {t('shown).')}
             </p>
           )}
         </>

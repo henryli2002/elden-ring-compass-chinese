@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 import {
   CrownIcon,
@@ -52,14 +53,14 @@ export function BossBadgePill({
   const { icon: Icon, className } = BADGE_STYLE[kind];
   return (
     <span
-      title={BADGE_LABEL[kind]}
+      title={t(BADGE_LABEL[kind])}
       className={cn(
         'inline-flex h-5 items-center gap-1 rounded-full border px-1.5 text-[10px] font-semibold whitespace-nowrap',
         className,
       )}
     >
       <Icon className='size-3' />
-      {iconOnly !== true && BADGE_LABEL[kind]}
+      {t(iconOnly !== true && BADGE_LABEL[kind])}
     </span>
   );
 }

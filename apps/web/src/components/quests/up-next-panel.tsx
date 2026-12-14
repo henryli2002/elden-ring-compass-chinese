@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Link } from '@tanstack/react-router';
 import { Array as Arr } from 'effect';
 import { ChevronDownIcon, CompassIcon } from 'lucide-react';
@@ -59,20 +60,22 @@ export function UpNextPanel({
           className='flex items-center gap-2 text-base font-semibold'
         >
           <CompassIcon className='size-4 text-muted-foreground' />
-          Up next
+          {t('Up next')}
         </h2>
         <p className='text-xs text-muted-foreground'>
-          Your next steps, and anything you could miss if you move on.
+          {t('Your next steps, and anything you could miss if you move on.')}
         </p>
       </header>
 
       {Arr.isReadonlyArrayNonEmpty(hostile) && (
-        <Group title='Hostile'>
+        <Group title={t('Hostile')}>
           {Arr.map(hostile, (q) => (
             <li key={q.id} className='text-sm'>
-              <QuestLink id={q.id}>{q.npc}</QuestLink>{' '}
+              <QuestLink id={q.id}>{t(q.npc)}</QuestLink>{' '}
               <span className='text-muted-foreground'>
-                is hostile — absolve the sin at the Church of Vows to continue.
+                {t(
+                  'is hostile — absolve the sin at the Church of Vows to continue.',
+                )}
               </span>
             </li>
           ))}
@@ -80,7 +83,7 @@ export function UpNextPanel({
       )}
 
       {Arr.isReadonlyArrayNonEmpty(soon) && (
-        <Group title='You could miss'>
+        <Group title={t('You could miss')}>
           {Arr.map(soon, (g) => (
             <DeadlineItem key={g.key} group={g} />
           ))}
@@ -88,7 +91,7 @@ export function UpNextPanel({
       )}
 
       {Arr.isReadonlyArrayNonEmpty(decisions) && (
-        <Group title='Choices ahead'>
+        <Group title={t('Choices ahead')}>
           {Arr.map(decisions, (d) => (
             <DecisionItem key={`${d.quest.id}/${d.choice}`} decision={d} />
           ))}
@@ -96,7 +99,7 @@ export function UpNextPanel({
       )}
 
       {Arr.isReadonlyArrayNonEmpty(next) && (
-        <Group title='Next steps'>
+        <Group title={t('Next steps')}>
           {Arr.map(Arr.take(next, NEXT_SHOWN), (n) => (
             <NextItem key={`${n.quest.id}/${n.step.id}`} item={n} />
           ))}
@@ -108,7 +111,7 @@ export function UpNextPanel({
         hostile.length === 0 &&
         next.length === 0 && (
           <p className='text-sm text-muted-foreground'>
-            Nothing pressing in the questlines shown.
+            {t('Nothing pressing in the questlines shown.')}
           </p>
         )}
 
@@ -116,18 +119,19 @@ export function UpNextPanel({
         <Collapsible>
           <CollapsibleTrigger className='group flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground'>
             <ChevronDownIcon className='size-3.5 transition-transform group-data-[panel-open]:rotate-180' />
-            Show all ({hidden} more)
+            {t('Show all (')}
+            {hidden} {t('more)')}
           </CollapsibleTrigger>
           <CollapsibleContent className='mt-3 flex flex-col gap-4'>
             {Arr.isReadonlyArrayNonEmpty(moreNext) && (
-              <Group title='More next steps'>
+              <Group title={t('More next steps')}>
                 {Arr.map(moreNext, (n) => (
                   <NextItem key={`${n.quest.id}/${n.step.id}`} item={n} />
                 ))}
               </Group>
             )}
             {Arr.isReadonlyArrayNonEmpty(later) && (
-              <Group title='Further down the line'>
+              <Group title={t('Further down the line')}>
                 {Arr.map(later, (g) => (
                   <DeadlineItem key={g.key} group={g} />
                 ))}
@@ -144,7 +148,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className='flex flex-col gap-1.5'>
       <h3 className='text-[11px] font-bold tracking-wider text-muted-foreground uppercase'>
-        {title}
+        {t(title)}
       </h3>
       <ul className='flex flex-col gap-2'>{children}</ul>
     </div>
@@ -181,21 +185,24 @@ const stakesText = (e: DeadlineEntry): string =>
 function DeadlineItem({ group }: { group: DeadlineGroup }) {
   return (
     <li className='border-l-2 border-amber-500/40 pl-3 text-sm'>
-      <div className='font-medium'>{group.heading}:</div>
+      <div className='font-medium'>{t(group.heading)}:</div>
       <ul className='mt-1 flex flex-col gap-1'>
         {Arr.map(group.entries, (e) => {
           const [first] = e.steps;
           return (
             <li key={e.quest.id}>
               <QuestLink id={e.quest.id} step={first?.step}>
-                {e.quest.npc}
+                {t(e.quest.npc)}
               </QuestLink>
               {first !== undefined && (
-                <span className='text-muted-foreground'> — {first.label}</span>
+                <span className='text-muted-foreground'>
+                  {' '}
+                  — {t(first.label)}
+                </span>
               )}
               <span className='text-xs text-amber-700 dark:text-amber-300'>
                 {' '}
-                ({stakesText(e)})
+                ({t(stakesText(e))})
               </span>
             </li>
           );
@@ -208,22 +215,24 @@ function DeadlineItem({ group }: { group: DeadlineGroup }) {
 function DecisionItem({ decision }: { decision: PendingDecision }) {
   return (
     <li className='rounded-lg border border-border px-3 py-2 text-sm'>
-      <QuestLink id={decision.quest.id}>{decision.quest.npc}</QuestLink>
-      <span className='text-muted-foreground'> — {decision.label}</span>
+      <QuestLink id={decision.quest.id}>{t(decision.quest.npc)}</QuestLink>
+      <span className='text-muted-foreground'> — {t(decision.label)}</span>
       <ul className='mt-1 flex flex-col gap-0.5 text-xs'>
         {Arr.map(decision.options, (o) => (
           <li key={o.path}>
-            <span className='font-medium'>{o.label}</span>
+            <span className='font-medium'>{t(o.label)}</span>
             {o.ending !== undefined && (
               <span className='text-muted-foreground'>
                 {' '}
-                (ending: {o.ending})
+                {t('(ending:')} {t(o.ending)})
               </span>
             )}
             <span className='text-muted-foreground'>
-              {Arr.isReadonlyArrayNonEmpty(o.locks)
-                ? ` — closes off ${Arr.join(o.locks, ', ')}`
-                : ''}
+              {t(
+                Arr.isReadonlyArrayNonEmpty(o.locks)
+                  ? ` — closes off ${Arr.join(o.locks, ', ')}`
+                  : '',
+              )}
             </span>
           </li>
         ))}
@@ -239,12 +248,12 @@ function NextItem({ item }: { item: NextUp }) {
       <StepStateIcon state={state} className='mt-0.5' />
       <span>
         <QuestLink id={quest.id} step={step.id}>
-          {quest.npc}
+          {t(quest.npc)}
         </QuestLink>
-        <span className='text-muted-foreground'> — {step.label}</span>
+        <span className='text-muted-foreground'> — {t(step.label)}</span>
         {StepState.$is('Blocked')(state) && (
           <span className='block text-xs text-muted-foreground'>
-            Waiting on: {Arr.join(state.needs, '; ')}
+            {t('Waiting on:')} {t(Arr.join(state.needs, '; '))}
           </span>
         )}
       </span>

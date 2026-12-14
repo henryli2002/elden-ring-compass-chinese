@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 
 import { activeEffectsDbView } from '@/lib/vm/active-effects';
@@ -28,10 +29,10 @@ export function ActiveEffectsCard() {
   return (
     <Card className='min-w-56'>
       <CardHeader>
-        <CardTitle>Active Effects</CardTitle>
+        <CardTitle>{t('Active Effects')}</CardTitle>
         <CardDescription>
-          {effects.length} active
-          {unlabeled > 0 ? ` · ${unlabeled} unlabeled` : ''}
+          {effects.length} {t('active')}
+          {t(unlabeled > 0 ? ` · ${unlabeled} unlabeled` : '')}
         </CardDescription>
       </CardHeader>
       <CardContent className='flex flex-col gap-1'>
@@ -41,15 +42,15 @@ export function ActiveEffectsCard() {
               key={e.id}
               className='flex items-center justify-between gap-6 text-sm'
             >
-              <span>{e.label}</span>
+              <span>{t(e.label)}</span>
               <span className='text-xs text-muted-foreground'>
-                {fmtTime(e.remainingTime)}
+                {t(fmtTime(e.remainingTime))}
               </span>
             </div>
           ))
         ) : (
           <span className='text-sm text-muted-foreground'>
-            {effects.length > 0 ? 'No labeled effects' : 'No active effects'}
+            {t(effects.length > 0 ? 'No labeled effects' : 'No active effects')}
           </span>
         )}
       </CardContent>

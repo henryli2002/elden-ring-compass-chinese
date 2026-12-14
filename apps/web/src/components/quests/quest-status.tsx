@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 import { ExternalLinkIcon } from 'lucide-react';
 
@@ -22,8 +23,8 @@ export function OutcomeChip({
       variant='outline'
       className={cn(TONE[outcomeTone(outcome)], className)}
     >
-      {OUTCOME_LABEL[outcome._tag]}
-      {ending !== undefined && ` · ${ending}`}
+      {t(OUTCOME_LABEL[outcome._tag])}
+      {t(ending !== undefined && ` · ${ending}`)}
     </Badge>
   );
 }
@@ -39,7 +40,7 @@ export function StepStateIcon({
   const Icon = look.icon;
   return (
     <Icon
-      aria-label={look.label}
+      aria-label={t(look.label)}
       className={cn('size-4 shrink-0', look.className, className)}
     />
   );
@@ -58,7 +59,7 @@ export function WikiLinks({ questId }: { questId: string }) {
           rel='noopener noreferrer'
           className='flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground'
         >
-          {links.length > 1 ? `${l.label} wiki` : 'Wiki'}
+          {t(links.length > 1 ? `${l.label} wiki` : 'Wiki')}
           <ExternalLinkIcon className='size-3' />
         </a>
       ))}

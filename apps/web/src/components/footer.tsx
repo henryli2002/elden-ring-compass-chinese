@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { useAtom, useAtomValue } from '@effect/atom-react';
 import { Link } from '@tanstack/react-router';
 import { Effect, Option, Predicate, Schema, String as Str } from 'effect';
@@ -26,12 +27,12 @@ export function Footer() {
         <div className='flex max-w-lg flex-col gap-1.5'>
           <div className='flex items-center gap-2 text-[15px] font-bold'>
             <SwordIcon className='size-4' />
-            Elden Ring Compass
+            {t('Elden Ring Compass')}
           </div>
           <p className='text-[12.5px] leading-relaxed text-muted-foreground'>
-            A free, open-source, read-only save analyzer for Elden Ring — it
-            runs entirely in your browser and your save never leaves your
-            device.
+            {t(
+              'A free, open-source, read-only save analyzer for Elden Ring — it runs entirely in your browser and your save never leaves your device.',
+            )}
           </p>
         </div>
 
@@ -45,12 +46,12 @@ export function Footer() {
                 href={`${REPO_URL}/stargazers`}
                 target='_blank'
                 rel='noreferrer'
-                aria-label='Star on GitHub'
+                aria-label={t('Star on GitHub')}
               />
             }
           >
             <StarIcon />
-            Star
+            {t('Star')}
             {stars !== null && (
               <span className='font-mono text-muted-foreground tabular-nums'>
                 {stars.toLocaleString()}
@@ -66,12 +67,12 @@ export function Footer() {
                 href={`${REPO_URL}/issues/new`}
                 target='_blank'
                 rel='noreferrer'
-                aria-label='Open an issue'
+                aria-label={t('Open an issue')}
               />
             }
           >
             <CircleDotIcon />
-            Open an issue
+            {t('Open an issue')}
           </Button>
           <CopySaveAsJsonButton />
         </div>
@@ -79,16 +80,16 @@ export function Footer() {
 
       <div className='flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-muted-foreground'>
         <span className='flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1'>
-          Read-only · your save never leaves your device
+          {t('Read-only · your save never leaves your device')}
         </span>
         <Link
           to='/credits'
           className='font-medium text-foreground underline underline-offset-2 hover:decoration-2'
         >
-          See all credits &amp; acknowledgements
+          {t('See all credits & acknowledgements')}
         </Link>
         <span className='size-[3px] rounded-full bg-muted-foreground/50' />
-        <span>Not affiliated with FromSoftware or Bandai Namco.</span>
+        <span>{t('Not affiliated with FromSoftware or Bandai Namco.')}</span>
       </div>
     </footer>
   );
@@ -216,7 +217,7 @@ function CopySaveAsJsonButton() {
       {AsyncResult.isSuccess(result) && (
         <span className='text-green-500'>✔</span>
       )}
-      {error ? error.message : 'Copy Save as JSON'}
+      {t(error ? error.message : 'Copy Save as JSON')}
     </Button>
   );
 }

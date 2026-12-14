@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Link } from '@tanstack/react-router';
 import { Array as Arr, String as Str } from 'effect';
 import { CheckIcon, TrophyIcon } from 'lucide-react';
@@ -92,17 +93,24 @@ export function CompletionHero() {
                 {slot.player_game_data.character_name}
               </div>
               <div className='text-sm text-muted-foreground'>
-                {stats.arche_type} · Level {stats.stats.level} · {playtime}
+                {t(stats.arche_type)} {t('· Level')} {stats.stats.level} ·{' '}
+                {t(playtime)}
               </div>
             </div>
             <div className='flex flex-wrap justify-center gap-x-4 gap-y-1 text-[12.5px] text-muted-foreground sm:justify-start'>
-              <span>Runes held {stats.stats.souls.toLocaleString()}</span>
+              <span>
+                {t('Runes held')} {stats.stats.souls.toLocaleString()}
+              </span>
               <Separator orientation='vertical' className='h-4' />
-              <span>Deaths {stats.deaths.toLocaleString()}</span>
+              <span>
+                {t('Deaths')} {stats.deaths.toLocaleString()}
+              </span>
               <Separator orientation='vertical' className='h-4' />
-              <span>Weapon Lvl {stats.match_making_weapon_level}</span>
+              <span>
+                {t('Weapon Lvl')} {stats.match_making_weapon_level}
+              </span>
               <Separator orientation='vertical' className='h-4' />
-              <span>{Str.capitalize(stats.gender)}</span>
+              <span>{t(Str.capitalize(stats.gender))}</span>
             </div>
           </div>
         </div>
@@ -110,10 +118,10 @@ export function CompletionHero() {
           {Arr.map(attributes, ([label, value]) => (
             <div key={label} className='flex flex-col items-center gap-0.5'>
               <span className='text-[10.5px] font-medium tracking-wide text-muted-foreground uppercase'>
-                {Str.slice(0, 3)(label)}
+                {Str.slice(0, 3)(t(label))}
               </span>
               <span className='text-lg font-semibold tabular-nums'>
-                {value}
+                {t(value)}
               </span>
             </div>
           ))}
@@ -123,17 +131,17 @@ export function CompletionHero() {
             <div
               key={label}
               className='flex flex-col items-center gap-0.5'
-              title={hint}
+              title={t(hint)}
             >
               <span className='text-[10.5px] font-medium tracking-wide text-muted-foreground uppercase'>
-                {label}
+                {t(label)}
               </span>
               <span className='text-lg font-semibold tabular-nums'>
-                {value}
+                {t(value)}
               </span>
               {sub !== undefined && (
                 <span className='text-[11px] text-muted-foreground tabular-nums'>
-                  {sub}
+                  {t(sub)}
                 </span>
               )}
             </div>
@@ -149,7 +157,7 @@ function CategoryRow({ c }: { c: CompletionCategory }) {
   const body = (
     <div className='flex flex-col gap-1.5 rounded-lg p-2 transition-colors hover:bg-muted/50'>
       <div className='flex items-baseline justify-between gap-2'>
-        <span className='text-sm font-medium'>{c.label}</span>
+        <span className='text-sm font-medium'>{t(c.label)}</span>
         <span className='text-xs text-muted-foreground tabular-nums'>
           {c.owned} / {c.total} · {c.pct}%
         </span>
@@ -188,9 +196,9 @@ export function CompletionBreakdown() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Completion by category</CardTitle>
+        <CardTitle>{t('Completion by category')}</CardTitle>
         <CardDescription>
-          Owned out of obtainable — tap a row to browse that category
+          {t('Owned out of obtainable — tap a row to browse that category')}
         </CardDescription>
       </CardHeader>
       <CardContent className='flex flex-col gap-4'>
@@ -209,7 +217,7 @@ function MilestoneChips({ milestones }: { milestones: Milestone[] }) {
   return (
     <div className='flex flex-col gap-2 border-t border-border pt-4'>
       <span className='flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase'>
-        <TrophyIcon className='size-3.5' /> Milestones
+        <TrophyIcon className='size-3.5' /> {t('Milestones')}
       </span>
       <div className='flex flex-wrap gap-2'>
         {Arr.map(milestones, (m) => {
@@ -221,7 +229,7 @@ function MilestoneChips({ milestones }: { milestones: Milestone[] }) {
               className='gap-1'
             >
               {done && <CheckIcon className='size-3' />}
-              {m.label} {m.owned}/{m.total}
+              {t(m.label)} {m.owned}/{m.total}
             </Badge>
           );
         })}

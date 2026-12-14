@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 import { GiftIcon, KeyRoundIcon } from 'lucide-react';
 import { useState } from 'react';
@@ -47,7 +48,7 @@ function RewardIcon({
 function RewardName({ reward }: { reward: QuestReward }) {
   const url = reward.item?.wikiUrl;
   return url === undefined ? (
-    <span>{reward.name}</span>
+    <span>{t(reward.name)}</span>
   ) : (
     <a
       href={url}
@@ -55,7 +56,7 @@ function RewardName({ reward }: { reward: QuestReward }) {
       rel='noopener noreferrer'
       className='underline-offset-2 hover:underline'
     >
-      {reward.name}
+      {t(reward.name)}
     </a>
   );
 }
@@ -63,7 +64,7 @@ function RewardName({ reward }: { reward: QuestReward }) {
 /** "Obtained" / "Next" / "Later" / "Missed" (with its reason on hover). */
 function RewardStatus({ look }: { look: RewardLook }) {
   if (look.reason === undefined)
-    return <span className={look.className}>{look.label}</span>;
+    return <span className={look.className}>{t(look.label)}</span>;
   return (
     <Tooltip>
       <TooltipTrigger
@@ -73,9 +74,9 @@ function RewardStatus({ look }: { look: RewardLook }) {
           look.className,
         )}
       >
-        {look.label}
+        {t(look.label)}
       </TooltipTrigger>
-      <TooltipContent className='max-w-72'>{look.reason}</TooltipContent>
+      <TooltipContent className='max-w-72'>{t(look.reason)}</TooltipContent>
     </Tooltip>
   );
 }
@@ -108,17 +109,17 @@ export function RewardsSection({
           id='rewards-heading'
           className='text-[11px] font-bold tracking-wider text-muted-foreground uppercase'
         >
-          Rewards
+          {t('Rewards')}
         </h3>
         {connected && (
           <span className='flex items-center gap-2 text-xs text-muted-foreground'>
             <Switch
               size='sm'
-              aria-label='Only what I can still get'
+              aria-label={t('Only what I can still get')}
               checked={stillOpen}
               onCheckedChange={setStillOpen}
             />
-            Only what I can still get
+            {t('Only what I can still get')}
           </span>
         )}
       </div>
@@ -140,8 +141,8 @@ export function RewardsSection({
                   <RewardName reward={r} />
                   <span className='text-xs text-muted-foreground'>
                     {connected && <RewardStatus look={look} />}
-                    {connected && r.detour !== undefined && ' · '}
-                    {r.detour !== undefined && 'optional'}
+                    {t(connected && r.detour !== undefined && ' · ')}
+                    {t(r.detour !== undefined && 'optional')}
                   </span>
                 </span>
               </li>
@@ -166,11 +167,13 @@ export function RewardsSection({
                   aria-hidden
                   className='size-3.5 text-muted-foreground'
                 />
-                <span>Unlocks {r.name}</span>
+                <span>
+                  {t('Unlocks')} {t(r.name)}
+                </span>
                 <span className='text-xs text-muted-foreground'>
                   {connected && <RewardStatus look={look} />}
-                  {connected && r.detour !== undefined && ' · '}
-                  {r.detour !== undefined && 'optional'}
+                  {t(connected && r.detour !== undefined && ' · ')}
+                  {t(r.detour !== undefined && 'optional')}
                 </span>
               </li>
             );
@@ -180,7 +183,7 @@ export function RewardsSection({
 
       {connected && shown.length === 0 && (
         <p className='text-xs text-muted-foreground'>
-          Nothing left to get here — every reward is obtained or missed.
+          {t('Nothing left to get here — every reward is obtained or missed.')}
         </p>
       )}
     </section>
@@ -206,7 +209,7 @@ export function StepRewardChips({
           className='inline-flex items-center gap-1 rounded-full border border-border bg-muted/40 py-0.5 pr-2 pl-0.5 text-[11px]'
         >
           <RewardIcon reward={r} className='size-4' />
-          {r.kind === 'unlock' ? `Unlocks ${r.name}` : r.name}
+          {t(r.kind === 'unlock' ? `Unlocks ${r.name}` : r.name)}
         </span>
       ))}
     </span>

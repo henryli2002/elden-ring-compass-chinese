@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Link } from '@tanstack/react-router';
 import { Array as Arr } from 'effect';
 import { SearchIcon } from 'lucide-react';
@@ -52,7 +53,7 @@ export function QuestList({
 
   return (
     <nav
-      aria-label='Questlines'
+      aria-label={t('Questlines')}
       className={cn('flex min-h-0 flex-col gap-3', className)}
     >
       <InputGroup>
@@ -60,8 +61,8 @@ export function QuestList({
           <SearchIcon />
         </InputGroupAddon>
         <InputGroupInput
-          aria-label='Search questlines'
-          placeholder='Search NPCs…'
+          aria-label={t('Search questlines')}
+          placeholder={t('Search NPCs…')}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -71,7 +72,7 @@ export function QuestList({
 
       {connected && (
         <ToggleGroup
-          aria-label='Filter by outcome'
+          aria-label={t('Filter by outcome')}
           variant='outline'
           size='sm'
           spacing={1}
@@ -86,7 +87,7 @@ export function QuestList({
             value='all'
             className='px-2 text-xs aria-pressed:border-primary/60 aria-pressed:bg-primary/10'
           >
-            All {quests.length}
+            {t('All')} {quests.length}
           </ToggleGroupItem>
           {Arr.map(OUTCOME_KEYS, (k) => (
             <ToggleGroupItem
@@ -94,7 +95,7 @@ export function QuestList({
               value={k}
               className='px-2 text-xs aria-pressed:border-primary/60 aria-pressed:bg-primary/10'
             >
-              {OUTCOME_LABEL[k]} {countOf(k)}
+              {t(OUTCOME_LABEL[k])} {countOf(k)}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -111,7 +112,7 @@ export function QuestList({
         ))}
         {rows.length === 0 && (
           <li className='px-2 py-6 text-center text-sm text-muted-foreground'>
-            No questlines match.
+            {t('No questlines match.')}
           </li>
         )}
       </ul>
@@ -148,11 +149,11 @@ function QuestRow({
         )}
       >
         <span className='flex items-center gap-2'>
-          <span className='truncate text-sm font-medium'>{quest.npc}</span>
+          <span className='truncate text-sm font-medium'>{t(quest.npc)}</span>
           {quest.isDlc && <DlcTag />}
           {connected && warnings.active > 0 && (
             <span
-              title='Something here needs attention'
+              title={t('Something here needs attention')}
               className='ml-auto size-2 shrink-0 rounded-full bg-amber-500'
             />
           )}

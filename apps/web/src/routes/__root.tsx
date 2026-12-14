@@ -1,3 +1,4 @@
+import { LanguageProvider } from '@/i18n/language';
 import { RegistryProvider, useAtomSet } from '@effect/atom-react';
 import {
   createRootRoute,
@@ -29,10 +30,9 @@ if (import.meta.env.DEV && typeof window !== 'undefined') {
   });
 }
 
-const SITE_TITLE = 'Elden Ring Compass';
+const SITE_TITLE = '艾尔登法环指南针';
 const SITE_DESCRIPTION =
-  'A free, open-source, read-only Elden Ring save analyzer — explore the world map, bosses, ' +
-  'inventory and weapon AR right in your browser. Your save never leaves your device.';
+  '免费开源的《艾尔登法环》只读存档分析工具。在浏览器内查看世界地图、首领、置物包和武器攻击力，存档始终保留在本机。';
 
 const SearchSchema = Schema.Struct({
   save: Schema.optional(Schema.String),
@@ -70,7 +70,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='zh-CN' suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -78,7 +78,9 @@ function RootComponent() {
         <RegistryProvider>
           <Providers>
             <SharedSaveSource />
-            <Outlet />
+            <LanguageProvider>
+              <Outlet />
+            </LanguageProvider>
           </Providers>
         </RegistryProvider>
         <Analytics />

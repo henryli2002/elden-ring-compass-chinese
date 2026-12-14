@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import type { RowData } from '@tanstack/react-table';
 import { Array as Arr } from 'effect';
 import { SlidersHorizontal as MixerHorizontalIcon } from 'lucide-react';
@@ -34,11 +35,11 @@ export function DataTableViewOptions<TData extends RowData>({
         }
       >
         <MixerHorizontalIcon className='mr-2 size-4' />
-        View
+        {t('View')}
       </DropdownMenuTrigger>
       <DropdownMenuContent align='end' className='w-[150px]'>
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
+          <DropdownMenuLabel>{t('Toggle columns')}</DropdownMenuLabel>
           <DropdownMenuSeparator />
           {Arr.map(
             Arr.filter(
@@ -55,7 +56,7 @@ export function DataTableViewOptions<TData extends RowData>({
                   column.toggleVisibility(value);
                 }}
               >
-                {column.id}
+                {t(column.id)}
               </DropdownMenuCheckboxItem>
             ),
           )}

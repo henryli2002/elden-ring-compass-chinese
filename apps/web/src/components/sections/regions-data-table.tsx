@@ -1,3 +1,5 @@
+import { bilingualNameFilter } from '../data-table/common-column-defs';
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 
 import { useDataTableData } from '@/lib/data-table-data';
@@ -24,11 +26,12 @@ export function RegionsDataTable() {
   return (
     <Card className='w-full'>
       <CardHeader>
-        <CardTitle>Regions</CardTitle>
+        <CardTitle>{t('Regions')}</CardTitle>
         <CardDescription>
           {ownedCount} / {items.length}
           <br />
-          {((ownedCount / items.length) * 100).toFixed(0)}% owned
+          {((ownedCount / items.length) * 100).toFixed(0)}
+          {t('% owned')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -48,7 +51,9 @@ export function RegionsDataTable() {
 const columnHelper = createAppColumnHelper<Region>();
 const columns: Array<DataTableColumnDef<Region>> = [
   commonAccessorColumnDef(columnHelper, 'id', 'ID', { size: 1 }),
-  commonAccessorColumnDef(columnHelper, 'name', 'Name'),
+  commonAccessorColumnDef(columnHelper, 'name', 'Name', {
+    filterFn: bilingualNameFilter,
+  }),
   commonAccessorColumnDef(columnHelper, 'found', 'Found'),
   commonAccessorColumnDef(columnHelper, 'map', 'Map'),
   commonAccessorColumnDef(columnHelper, 'isDungeon', 'Is Dungeon'),

@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { eventFlagOffset } from '@elden-ring-compass/data';
 import { Array as Arr, Record as Rec } from 'effect';
 import { CheckIcon, ExternalLinkIcon, SwordIcon } from 'lucide-react';
@@ -74,7 +75,8 @@ export function StoryBossSection() {
         <div className='flex flex-wrap items-center justify-between gap-3'>
           <Legend connected />
           <span className='font-mono text-[13px] text-muted-foreground'>
-            {killed} / {total} felled ({pct(killed, total)}%)
+            {killed} / {total} {t('felled (')}
+            {pct(killed, total)}%)
           </span>
         </div>
       ) : (
@@ -84,10 +86,13 @@ export function StoryBossSection() {
               <SwordIcon className='size-4' />
             </span>
             <span>
-              <span className='font-medium'>{total} major bosses</span>{' '}
+              <span className='font-medium'>
+                {total} {t('major bosses')}
+              </span>{' '}
               <span className='text-muted-foreground'>
-                · every Demigod, Shardbearer and Legend, ordered from Limgrave
-                to the Erdtree (and into the DLC)
+                {t(
+                  '· every Demigod, Shardbearer and Legend, ordered from Limgrave to the Erdtree (and into the DLC)',
+                )}
               </span>
             </span>
             <div className='ml-auto'>
@@ -101,10 +106,10 @@ export function StoryBossSection() {
       {Arr.map(groups, (group) => (
         <div key={group.title}>
           <div className='mb-0.5 text-[11px] font-bold tracking-wider text-muted-foreground uppercase'>
-            {group.title}
+            {t(group.title)}
           </div>
           <p className='mb-2.5 max-w-3xl text-xs text-muted-foreground/80'>
-            {group.subtitle}
+            {t(group.subtitle)}
           </p>
           <div className='grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-3.5'>
             {Arr.map(group.bosses, (boss) => (
@@ -155,14 +160,14 @@ function CategoryGuide() {
   return (
     <div className='rounded-xl border border-border bg-muted/30 p-4'>
       <div className='mb-2.5 flex items-center justify-between gap-2'>
-        <h3 className='text-sm font-semibold'>Boss categories</h3>
+        <h3 className='text-sm font-semibold'>{t('Boss categories')}</h3>
         <a
           href={WIKI.bosses}
           target='_blank'
           rel='noreferrer'
           className='flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground'
         >
-          Elden Ring Wiki <ExternalLinkIcon className='size-3' />
+          {t('Elden Ring Wiki')} <ExternalLinkIcon className='size-3' />
         </a>
       </div>
       <div className='grid gap-x-5 gap-y-2.5 sm:grid-cols-3'>
@@ -178,14 +183,14 @@ function CategoryGuide() {
               <BossBadgePill kind={kind} />
               <ExternalLinkIcon className='size-3 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100' />
             </span>
-            <span className='text-xs text-muted-foreground'>{desc}</span>
+            <span className='text-xs text-muted-foreground'>{t(desc)}</span>
           </a>
         ))}
       </div>
       <p className='mt-2.5 text-[11px] text-muted-foreground/70'>
-        These overlap — Godrick, for instance, is a Demigod, a Shardbearer and a
-        Legend at once. The smaller Field and Dungeon bosses fill out the full
-        table below.
+        {t(
+          'These overlap — Godrick, for instance, is a Demigod, a Shardbearer and a Legend at once. The smaller Field and Dungeon bosses fill out the full table below.',
+        )}
       </p>
     </div>
   );
@@ -196,16 +201,18 @@ function Legend({ connected }: { connected?: boolean }) {
   return (
     <div className='flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground'>
       <span className='flex items-center gap-1.5'>
-        <MapPinGlyph className='size-3 text-amber-300' filled /> Pinned on map
+        <MapPinGlyph className='size-3 text-amber-300' filled />{' '}
+        {t('Pinned on map')}
       </span>
       {connected === true && (
         <>
           <span className='flex items-center gap-1.5'>
-            <span className='size-2.5 rounded-sm bg-green-400' /> Defeated
+            <span className='size-2.5 rounded-sm bg-green-400' />{' '}
+            {t('Defeated')}
           </span>
           <span className='flex items-center gap-1.5'>
             <span className='size-2.5 rounded-sm bg-muted-foreground' />{' '}
-            Incomplete
+            {t('Incomplete')}
           </span>
         </>
       )}
@@ -248,7 +255,7 @@ function BossCell({
         {imgSrc !== undefined && imgSrc !== '' ? (
           <img
             src={imgSrc}
-            alt={boss.name}
+            alt={t(boss.name)}
             className={cn(
               'absolute inset-0 size-full object-cover object-[center_28%]',
               locked && 'brightness-[.55] grayscale',
@@ -289,17 +296,17 @@ function BossCell({
 
         <div className='relative flex w-full flex-col gap-0.5 p-3 pr-7'>
           <span className='text-sm leading-tight font-semibold text-stone-50 [text-shadow:0_1px_4px_rgba(0,0,0,0.8)]'>
-            {boss.name}
+            {t(boss.name)}
           </span>
           {boss.note !== undefined && boss.note !== '' && (
             <span className='text-[11px] leading-tight text-stone-300/70'>
-              {boss.note}
+              {t(boss.note)}
             </span>
           )}
         </div>
       </TooltipTrigger>
       <TooltipContent className='flex max-w-60 flex-col gap-1'>
-        <p className='text-sm font-semibold'>{boss.name}</p>
+        <p className='text-sm font-semibold'>{t(boss.name)}</p>
         <BossBadges badges={boss.badges} />
         {connected && (
           <span
@@ -308,15 +315,17 @@ function BossCell({
               killed ? 'text-green-400' : 'text-muted-foreground',
             )}
           >
-            {killed ? 'Defeated' : 'Not yet defeated'}
+            {t(killed ? 'Defeated' : 'Not yet defeated')}
           </span>
         )}
         <p className='text-xs text-muted-foreground'>
-          {pinnable
-            ? pinned
-              ? 'Pinned — click to remove from the map.'
-              : 'Click to pin this boss on the map.'
-            : 'No mapped location.'}
+          {t(
+            pinnable
+              ? pinned
+                ? 'Pinned — click to remove from the map.'
+                : 'Click to pin this boss on the map.'
+              : 'No mapped location.',
+          )}
         </p>
       </TooltipContent>
     </Tooltip>

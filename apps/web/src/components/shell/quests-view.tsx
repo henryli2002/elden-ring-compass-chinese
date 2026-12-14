@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Link } from '@tanstack/react-router';
 import { Array as Arr, Option } from 'effect';
 import { ArrowLeftIcon, ListChecksIcon } from 'lucide-react';
@@ -35,10 +36,11 @@ export function QuestsView({ quest }: { quest: string | undefined }) {
             <ListChecksIcon className='size-4' />
           </span>
           <span className='min-w-0 flex-1'>
-            <span className='font-medium'>Questline guide.</span>{' '}
+            <span className='font-medium'>{t('Questline guide.')}</span>{' '}
             <span className='text-muted-foreground'>
-              Connect a save to see where you are in each questline and what you
-              could miss if you move on.
+              {t(
+                'Connect a save to see where you are in each questline and what you could miss if you move on.',
+              )}
             </span>
           </span>
           <ConnectSaveButton variant='outline' size='sm' />
@@ -73,13 +75,13 @@ export function QuestsView({ quest }: { quest: string | undefined }) {
               search={{}}
               className='flex items-center gap-1 self-start text-sm text-muted-foreground hover:text-foreground lg:hidden'
             >
-              <ArrowLeftIcon className='size-4' /> All questlines
+              <ArrowLeftIcon className='size-4' /> {t('All questlines')}
             </Link>
           )}
           {Option.match(selected, {
             onNone: () => (
               <p className='text-sm text-muted-foreground'>
-                No questlines in this scope yet.
+                {t('No questlines in this scope yet.')}
               </p>
             ),
             onSome: (p) => (

@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { cn } from '@/lib/utils';
 
 /**
@@ -36,7 +37,7 @@ export function CompletionRing({
         height={size}
         viewBox={`0 0 ${size} ${size}`}
         className='-rotate-90'
-        aria-label={`${clamped}% complete`}
+        aria-label={t(`${clamped}% complete`)}
       >
         <circle
           cx={size / 2}
@@ -76,7 +77,7 @@ export function CompletionRing({
             </span>
             {centerLabel !== undefined && centerLabel !== '' && (
               <span className='text-[11px] font-medium tracking-wide text-muted-foreground uppercase'>
-                {centerLabel}
+                {t(centerLabel)}
               </span>
             )}
           </>

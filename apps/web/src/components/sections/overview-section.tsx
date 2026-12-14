@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { GOODS } from '@elden-ring-compass/data';
 import { itemIconThumbUrl, itemIconUrl } from '@elden-ring-compass/data/images';
 import { Link } from '@tanstack/react-router';
@@ -82,7 +83,7 @@ function Tile({
     >
       <div className='flex items-center justify-between'>
         <span className='text-[11px] font-semibold tracking-wide text-muted-foreground uppercase'>
-          {label}
+          {t(label)}
         </span>
         <Icon className='size-[18px] text-muted-foreground' />
       </div>
@@ -90,7 +91,7 @@ function Tile({
         {Predicate.isNumber(value) ? value.toLocaleString() : value}
       </div>
       {sub !== undefined && sub !== '' && (
-        <div className='text-[11.5px] text-muted-foreground'>{sub}</div>
+        <div className='text-[11.5px] text-muted-foreground'>{t(sub)}</div>
       )}
     </div>
   );
@@ -105,13 +106,12 @@ function OverviewEmpty() {
           <SwordIcon className='size-7' />
         </span>
         <h3 className='text-xl font-semibold tracking-tight'>
-          Track your journey
+          {t('Track your journey')}
         </h3>
         <p className='max-w-xl text-sm leading-relaxed text-muted-foreground'>
-          Connect a save file and this becomes your personal run dashboard —
-          bosses defeated, items collected, equipped loadout, active effects,
-          character stats, and discovered map locations, all updating live as
-          you play. No save? Explore the world map and full item catalog freely.
+          {t(
+            'Connect a save file and this becomes your personal run dashboard — bosses defeated, items collected, equipped loadout, active effects, character stats, and discovered map locations, all updating live as you play. No save? Explore the world map and full item catalog freely.',
+          )}
         </p>
         <div className='flex flex-wrap justify-center gap-2'>
           <ConnectSaveButton />
@@ -120,7 +120,7 @@ function OverviewEmpty() {
             render={<Link to='/' />}
             nativeButton={false}
           >
-            <MapIcon /> Explore the map
+            <MapIcon /> {t('Explore the map')}
           </Button>
         </div>
       </div>
@@ -311,10 +311,10 @@ export function OverviewSection() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Flasks</CardTitle>
+          <CardTitle>{t('Flasks')}</CardTitle>
           <CardDescription>
-            {flasks.totalCharges} / {MAX_FLASK_CHARGES} charges · +
-            {flasks.level} / +{MAX_FLASK_LEVEL} · physick crystal tears
+            {flasks.totalCharges} / {MAX_FLASK_CHARGES} {t('charges · +')}
+            {flasks.level} / +{MAX_FLASK_LEVEL} {t('· physick crystal tears')}
           </CardDescription>
         </CardHeader>
         <CardContent className='flex flex-col gap-1'>
@@ -365,11 +365,11 @@ export function OverviewSection() {
 
       <Card className='overflow-hidden'>
         <CardHeader>
-          <CardTitle>Upgrade Materials</CardTitle>
+          <CardTitle>{t('Upgrade Materials')}</CardTitle>
           <CardDescription>
             {maxPowerMaterialOwned} / 31 - (
-            {Math.round((maxPowerMaterialOwned / 31) * 100)}%) Max Power
-            Materials
+            {Math.round((maxPowerMaterialOwned / 31) * 100)}
+            {t('%) Max Power Materials')}
           </CardDescription>
         </CardHeader>
         <CardContent className='max-w-full overflow-hidden'>
@@ -377,11 +377,11 @@ export function OverviewSection() {
             <Table className='w-full'>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Power</TableHead>
-                  <TableHead>Stone</TableHead>
-                  <TableHead>Somber</TableHead>
-                  <TableHead>Grave</TableHead>
-                  <TableHead>Ghost</TableHead>
+                  <TableHead>{t('Power')}</TableHead>
+                  <TableHead>{t('Stone')}</TableHead>
+                  <TableHead>{t('Somber')}</TableHead>
+                  <TableHead>{t('Grave')}</TableHead>
+                  <TableHead>{t('Ghost')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -468,7 +468,7 @@ export function OverviewSection() {
                                         <img
                                           className='size-8'
                                           src={imgSrc}
-                                          alt={item.name}
+                                          alt={t(item.name)}
                                         />
 
                                         <span className='w-10 whitespace-nowrap'>
@@ -494,17 +494,19 @@ export function OverviewSection() {
                                     loading='lazy'
                                     src={imgSrc}
                                     className='size-40'
-                                    alt={item?.name ?? ''}
+                                    alt={t(item?.name ?? '')}
                                   />
-                                  <p className='text-lg'>{item?.name}</p>
+                                  <p className='text-lg'>{t(item?.name)}</p>
                                   {bellLocation && (
                                     <>
                                       <br />
                                       <p className='w-full text-center text-wrap'>
-                                        Bell bearing found{' '}
-                                        {'boss' in bellLocation
-                                          ? `from boss ${bellLocation.boss.bossName}`
-                                          : `in ${bellLocation.location}`}
+                                        {t('Bell bearing found')}{' '}
+                                        {t(
+                                          'boss' in bellLocation
+                                            ? `from boss ${bellLocation.boss.bossName}`
+                                            : `in ${bellLocation.location}`,
+                                        )}
                                       </p>
                                     </>
                                   )}
@@ -563,7 +565,9 @@ function WondrousPhysick() {
               className='size-8'
             />
           )}
-          <span className='text-sm font-medium'>Flask of Wondrous Physick</span>
+          <span className='text-sm font-medium'>
+            {t('Flask of Wondrous Physick')}
+          </span>
         </div>
         <span className='text-sm text-muted-foreground tabular-nums'>
           {ownedCount} / {tears.length}
@@ -587,7 +591,7 @@ function WondrousPhysick() {
               >
                 <img
                   src={itemIconUrl(tear.icon) ?? ''}
-                  alt={tear.name}
+                  alt={t(tear.name)}
                   className='size-8'
                 />
               </TooltipTrigger>
@@ -598,13 +602,15 @@ function WondrousPhysick() {
                   alt=''
                   className='size-28'
                 />
-                <p className='text-center'>{tear.name}</p>
+                <p className='text-center'>{t(tear.name)}</p>
                 <p className='text-xs text-muted-foreground'>
-                  {inFlask
-                    ? 'Mixed into the flask'
-                    : owned
-                      ? 'Collected'
-                      : 'Not collected'}
+                  {t(
+                    inFlask
+                      ? 'Mixed into the flask'
+                      : owned
+                        ? 'Collected'
+                        : 'Not collected',
+                  )}
                 </p>
               </TooltipContent>
             </Tooltip>
@@ -631,8 +637,8 @@ function FlaskItem({
     <div className='flex items-center justify-between gap-10 rounded-lg transition-colors hover:bg-muted/50'>
       <TooltipImg imgSrc={imgSrc} thumbSrc={itemIconThumbUrl(item.icon)} />
       <div className='flex flex-col items-end gap-1 p-2'>
-        <p>{item.name}</p>
-        <p className='text-sm text-muted-foreground'>{detail}</p>
+        <p>{t(item.name)}</p>
+        <p className='text-sm text-muted-foreground'>{t(detail)}</p>
         {meter}
       </div>
     </div>
@@ -656,14 +662,14 @@ function PipMeter({
 }) {
   const done = filled >= total;
   return (
-    <div className='flex items-center gap-2' title={label}>
+    <div className='flex items-center gap-2' title={t(label)}>
       <span
         className={cn(
           'text-xs tabular-nums',
           done ? 'text-emerald-600 dark:text-emerald-400' : 'text-foreground',
         )}
       >
-        {label}
+        {t(label)}
       </span>
       <div className='flex gap-0.5' aria-hidden>
         {Arr.makeBy(total, (i) => (

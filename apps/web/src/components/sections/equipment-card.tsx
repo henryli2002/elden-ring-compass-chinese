@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 
 import { equipmentDbView } from '@/lib/vm/equipement';
@@ -22,10 +23,10 @@ function ArmamentRow({
 }) {
   return (
     <div className='flex flex-col'>
-      <span className='text-sm'>{item.name}</span>
+      <span className='text-sm'>{t(item.name)}</span>
       {item.ashOfWar.id !== 0 && (
         <span className='text-xs text-muted-foreground'>
-          Ash of War: {item.ashOfWar.name}
+          {t('Ash of War:')} {t(item.ashOfWar.name)}
         </span>
       )}
     </div>
@@ -35,8 +36,8 @@ function ArmamentRow({
 function GearRow({ label, name }: { label: string; name: string }) {
   return (
     <div className='flex items-center justify-between gap-6 text-sm'>
-      <span className='text-xs text-muted-foreground'>{label}</span>
-      <span>{name}</span>
+      <span className='text-xs text-muted-foreground'>{t(label)}</span>
+      <span>{t(name)}</span>
     </div>
   );
 }
@@ -75,25 +76,29 @@ export function EquipmentCard() {
   return (
     <Card className='min-w-64'>
       <CardHeader>
-        <CardTitle>Equipment</CardTitle>
-        <CardDescription>Equipped loadout</CardDescription>
+        <CardTitle>{t('Equipment')}</CardTitle>
+        <CardDescription>{t('Equipped loadout')}</CardDescription>
       </CardHeader>
       <CardContent className='flex flex-col gap-3'>
         <div className='flex flex-col gap-1'>
           <div className='text-xs font-medium text-muted-foreground'>
-            Armaments
+            {t('Armaments')}
           </div>
           {armaments.length > 0 ? (
             Arr.map(armaments, ({ slot: armSlot, item }) => (
               <ArmamentRow key={armSlot} item={item} />
             ))
           ) : (
-            <span className='text-sm text-muted-foreground'>None equipped</span>
+            <span className='text-sm text-muted-foreground'>
+              {t('None equipped')}
+            </span>
           )}
         </div>
         <Separator />
         <div className='flex flex-col gap-1'>
-          <div className='text-xs font-medium text-muted-foreground'>Armor</div>
+          <div className='text-xs font-medium text-muted-foreground'>
+            {t('Armor')}
+          </div>
           {Arr.map(armor, ([label, piece]) => (
             <GearRow
               key={label}
@@ -105,16 +110,19 @@ export function EquipmentCard() {
         <Separator />
         <div className='flex flex-col gap-1'>
           <div className='text-xs font-medium text-muted-foreground'>
-            Talismans ({talismans.length}/{eq.talisman_count})
+            {t('Talismans (')}
+            {talismans.length}/{eq.talisman_count})
           </div>
           {talismans.length > 0 ? (
             Arr.map(talismans, (item) => (
               <span key={item.id} className='text-sm'>
-                {item.name}
+                {t(item.name)}
               </span>
             ))
           ) : (
-            <span className='text-sm text-muted-foreground'>None equipped</span>
+            <span className='text-sm text-muted-foreground'>
+              {t('None equipped')}
+            </span>
           )}
         </div>
       </CardContent>

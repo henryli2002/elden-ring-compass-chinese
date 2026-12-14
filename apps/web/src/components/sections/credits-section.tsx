@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Array as Arr } from 'effect';
 import { ExternalLinkIcon, HandshakeIcon } from 'lucide-react';
 
@@ -136,7 +137,7 @@ function CoreRow({ item }: { item: CoreCredit }) {
           <span className='text-[11px] text-muted-foreground'>{item.by}</span>
         </div>
         <p className='text-[12.5px] leading-snug text-pretty text-muted-foreground'>
-          {item.role}
+          {t(item.role)}
         </p>
       </div>
       <ExternalLinkIcon className='mt-1 ml-auto size-3.5 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-foreground' />
@@ -150,7 +151,7 @@ function MentionPill({ item }: { item: Mention }) {
       href={item.href}
       target='_blank'
       rel='noreferrer'
-      title={`${item.name} — by ${item.by}`}
+      title={`${item.name} — ${t('by')} ${item.by}`}
       className='inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-[12px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground'
     >
       {item.name}
@@ -169,13 +170,12 @@ export function CreditsSection() {
         </span>
         <div>
           <h3 className='mb-1.5 text-lg font-semibold tracking-tight'>
-            Standing on the shoulders of the Tarnished
+            {t('Standing on the shoulders of the Tarnished')}
           </h3>
           <p className='max-w-[62ch] text-[13.5px] leading-relaxed text-pretty text-muted-foreground'>
-            Compass exists because the community reverse-engineered the save
-            format and built the tools to unpack the game. We built our own
-            extractor on top of their work to add Shadow of the Erdtree support
-            — please go star them.
+            {t(
+              'Compass exists because the community reverse-engineered the save format and built the tools to unpack the game. We built our own extractor on top of their work to add Shadow of the Erdtree support — please go star them.',
+            )}
           </p>
         </div>
       </div>
@@ -183,7 +183,7 @@ export function CreditsSection() {
       {/* Built on — ranked dependencies */}
       <section className='flex flex-col gap-2'>
         <div className='text-[10.5px] font-bold tracking-wider text-muted-foreground uppercase'>
-          Built on
+          {t('Built on')}
         </div>
         <div className='flex flex-col gap-2'>
           {Arr.map(CORE, (item) => (
@@ -195,7 +195,7 @@ export function CreditsSection() {
       {/* Also referenced — compact link list */}
       <section className='flex flex-col gap-2.5'>
         <div className='text-[10.5px] font-bold tracking-wider text-muted-foreground uppercase'>
-          Also referenced
+          {t('Also referenced')}
         </div>
         <div className='flex flex-wrap gap-1.5'>
           {Arr.map(MENTIONS, (item) => (
@@ -207,8 +207,9 @@ export function CreditsSection() {
       {/* Closing note */}
       <div className='flex flex-col gap-2 border-t border-border pt-4'>
         <p className='max-w-[70ch] text-[12px] leading-relaxed text-pretty'>
-          Spotted something wrong or uncredited? Corrections are always welcome
-          on{' '}
+          {t(
+            'Spotted something wrong or uncredited? Corrections are always welcome on',
+          )}{' '}
           <a
             href={REPO_URL}
             target='_blank'
@@ -220,9 +221,9 @@ export function CreditsSection() {
           .
         </p>
         <p className='max-w-[70ch] text-[11px] text-muted-foreground'>
-          Elden Ring Compass is a fan project and is not affiliated with,
-          endorsed by, or sponsored by FromSoftware or Bandai Namco
-          Entertainment.
+          {t(
+            'Elden Ring Compass is a fan project and is not affiliated with, endorsed by, or sponsored by FromSoftware or Bandai Namco Entertainment.',
+          )}
         </p>
       </div>
     </div>

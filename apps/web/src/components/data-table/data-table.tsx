@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { FlexRender } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Array as Arr, Option } from 'effect';
@@ -195,11 +196,17 @@ function DataTableInstanceView<TData extends { id: number; name: string }>({
         <ScrollBar orientation='horizontal' />
       </ScrollArea>
       <div className='shrink-0 px-2 text-sm text-muted-foreground'>
-        {selectedCount > 0 && <>{selectedCount} pinned · </>}
-        {hiddenPinnedCount > 0 && (
-          <>{hiddenPinnedCount} more pinned, hidden by filters · </>
+        {selectedCount > 0 && (
+          <>
+            {selectedCount} {t('pinned ·')}{' '}
+          </>
         )}
-        {rowCount.toLocaleString()} {rowCount === 1 ? 'row' : 'rows'}
+        {hiddenPinnedCount > 0 && (
+          <>
+            {hiddenPinnedCount} {t('more pinned, hidden by filters ·')}{' '}
+          </>
+        )}
+        {rowCount.toLocaleString()} {t(rowCount === 1 ? 'row' : 'rows')}
       </div>
     </div>
   );
@@ -242,7 +249,7 @@ function DataTableBody<TData extends { id: number; name: string }>({
       <tbody className='grid'>
         <tr className='flex'>
           <td className='flex h-24 w-full items-center justify-center text-center'>
-            No results.
+            {t('No results.')}
           </td>
         </tr>
       </tbody>

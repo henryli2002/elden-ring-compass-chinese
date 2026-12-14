@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { CopyIcon } from 'lucide-react';
 import { useRef } from 'react';
 
@@ -21,7 +22,7 @@ export function CodeSnippet({ children }: { children: string }) {
         }}
       >
         <CopyIcon className='size-5' />
-        <span className='sr-only'>Copy code</span>
+        <span className='sr-only'>{t('Copy code')}</span>
       </Button>
     </div>
   );

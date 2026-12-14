@@ -1,3 +1,5 @@
+import { bilingualNameFilter } from '../data-table/common-column-defs';
+import { rowName, t } from '@/i18n/text';
 import { useAtom } from '@effect/atom-react';
 import { itemIconThumbUrl, itemIconUrl } from '@elden-ring-compass/data/images';
 import { useNavigate } from '@tanstack/react-router';
@@ -125,12 +127,12 @@ function CategoryPicker({
         render={
           <button
             type='button'
-            aria-label='Select item category'
+            aria-label={t('Select item category')}
             className='inline-flex items-center gap-2 text-2xl font-semibold tracking-tight outline-none'
           />
         }
       >
-        {TABLE_LABEL[table]}
+        {t(TABLE_LABEL[table])}
         <ChevronsUpDownIcon className='size-5 opacity-50' />
       </PopoverTrigger>
       <PopoverContent align='start' className='w-80 p-1'>
@@ -138,7 +140,7 @@ function CategoryPicker({
           {Arr.map(INV_GROUPS, (group) => (
             <div key={group.label} className='pb-1'>
               <div className='px-2 py-1.5 text-[11px] font-semibold tracking-wide text-muted-foreground uppercase'>
-                {group.label}
+                {t(group.label)}
               </div>
               {Arr.map(group.keys, (key) => {
                 const Icon = CAT_ICON[key];
@@ -161,7 +163,9 @@ function CategoryPicker({
                     )}
                   >
                     <Icon className='size-[15px] shrink-0 opacity-70' />
-                    <span className='flex-1 text-left'>{TABLE_LABEL[key]}</span>
+                    <span className='flex-1 text-left'>
+                      {t(TABLE_LABEL[key])}
+                    </span>
                     <span className='font-mono text-[11px] text-muted-foreground'>
                       {owned}/{total} (
                       {total > 0 ? Math.round((owned / total) * 100) : 0}%)
@@ -258,9 +262,13 @@ export function InventoryDataTableCard({
           />
           <span className='text-sm text-muted-foreground'>
             {ownedCount} / {scoped.length} (
-            {((ownedCount / scoped.length) * 100).toFixed(0)}% owned)
+            {((ownedCount / scoped.length) * 100).toFixed(0)}
+            {t('% owned)')}
             {collapsible && !showVariants && hiddenVariantCount > 0 && (
-              <> · {hiddenVariantCount} affinity variants hidden</>
+              <>
+                {' '}
+                · {hiddenVariantCount} {t('affinity variants hidden')}
+              </>
             )}
           </span>
         </div>
@@ -281,7 +289,7 @@ export function InventoryDataTableCard({
                     : 'text-muted-foreground hover:text-foreground',
                 )}
               >
-                {key}
+                {t(key)}
               </button>
             ))}
           </div>
@@ -293,7 +301,7 @@ export function InventoryDataTableCard({
                   setShowVariants(checked);
                 }}
               />
-              Show affinity variants
+              {t('Show affinity variants')}
             </Label>
           )}
         </div>
@@ -346,7 +354,7 @@ const renderStatusCell = ({ row }: { row: { original: BaseRow } }) => {
             STATUS_BADGE[s],
           )}
         >
-          {s}
+          {t(s)}
           {count(s)}
         </span>
       ))}
@@ -413,7 +421,7 @@ function defaultColumns<T extends BaseRow>(
     commonAccessorColumnDef(columnHelper, 'id', 'ID', { size: 1 }),
     columnHelper.display({
       id: 'icon',
-      header: 'Icon',
+      header: () => t('Icon'),
       // The icon is a fixed 40px (`size-10`) image; give the column a real width so
       // the virtualized grid layout (fixed `getSize()` widths) doesn't clip it.
       size: 56,
@@ -423,14 +431,14 @@ function defaultColumns<T extends BaseRow>(
           <TooltipImg
             imgSrc={itemIconUrl(cell.row.original.icon) ?? ''}
             thumbSrc={itemIconThumbUrl(cell.row.original.icon)}
-            alt={cell.row.original.name}
+            alt={rowName(cell.row.original.name, cell.row.original)}
           />
         </div>
       ),
       enableHiding: true,
     }),
     commonAccessorColumnDef(columnHelper, 'name', 'Name', {
-      filterFn: 'includesString',
+      filterFn: bilingualNameFilter,
       cell: renderNameCell,
     }),
     commonWikiColumnDef(columnHelper, wikiNameForItem),
@@ -560,7 +568,7 @@ const spiritColumns = (() => {
     commonAccessorColumnDef(h, 'fpCost', 'FP Cost'),
     commonAccessorColumnDef(h, 'upgradeMaterial', 'Upgrade Material'),
     commonAccessorColumnDef(h, 'summonName', 'Summon Name', {
-      filterFn: 'includesString',
+      filterFn: bilingualNameFilter,
     }),
   ];
 })();

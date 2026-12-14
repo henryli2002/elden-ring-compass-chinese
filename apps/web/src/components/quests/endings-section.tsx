@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import { Link } from '@tanstack/react-router';
 import { Array as Arr } from 'effect';
 import { InfoIcon } from 'lucide-react';
@@ -69,7 +70,7 @@ export function EndingsSection({
         id='endings-heading'
         className='text-[11px] font-bold tracking-wider text-muted-foreground uppercase'
       >
-        Endings
+        {t('Endings')}
       </h2>
       <ul className='grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6'>
         {Arr.map(endings, (e) => {
@@ -77,9 +78,9 @@ export function EndingsSection({
           const quest = e.ending.quest;
           const card = (
             <>
-              <span className='text-sm font-medium'>{e.ending.name}</span>
+              <span className='text-sm font-medium'>{t(e.ending.name)}</span>
               <span className={cn('line-clamp-2 text-xs', status.className)}>
-                {status.text}
+                {t(status.text)}
               </span>
             </>
           );
@@ -135,12 +136,12 @@ function EndingCard({
       <Popover>
         <PopoverTrigger
           openOnHover
-          aria-label={`How to get ${name}`}
+          aria-label={t(`How to get ${name}`)}
           className='absolute top-1.5 right-1.5 rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground'
         >
           <InfoIcon className='size-3.5' />
         </PopoverTrigger>
-        <PopoverContent className='text-xs'>{how}</PopoverContent>
+        <PopoverContent className='text-xs'>{t(how)}</PopoverContent>
       </Popover>
     </div>
   );

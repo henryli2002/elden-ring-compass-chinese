@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import {
   createFileRoute,
   useNavigate,
@@ -42,15 +43,15 @@ function SharePage() {
     return (
       <div className='flex flex-1 flex-col items-center justify-center gap-4 p-8'>
         <div className='text-lg font-semibold text-destructive'>
-          Failed to load shared progression
+          {t('Failed to load shared progression')}
         </div>
-        <p className='text-muted-foreground'>{error}</p>
+        <p className='text-muted-foreground'>{t(error)}</p>
         <button
           type='button'
           onClick={() => navigate({ to: '/' })}
           className='rounded-md bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90'
         >
-          Go to Home
+          {t('Go to Home')}
         </button>
       </div>
     );
@@ -58,7 +59,9 @@ function SharePage() {
 
   return (
     <div className='flex flex-1 items-center justify-center'>
-      <div className='text-muted-foreground'>Loading shared progression...</div>
+      <div className='text-muted-foreground'>
+        {t('Loading shared progression...')}
+      </div>
     </div>
   );
 }

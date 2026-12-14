@@ -1,3 +1,4 @@
+import { t } from '@/i18n/text';
 import type { RowData } from '@tanstack/react-table';
 import { Subscribe } from '@tanstack/react-table';
 import { Array as Arr, Match } from 'effect';
@@ -36,7 +37,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
   table,
 }: DataTableColumnHeaderProps<TData, TValue>) {
   if (!column.getCanSort()) {
-    return <div className={cn(className)}>{title}</div>;
+    return <div className={cn(className)}>{t(title)}</div>;
   }
 
   const headerTitle = title ?? column.id;
@@ -66,7 +67,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
                   />
                 }
               >
-                <span>{headerTitle}</span>
+                <span>{t(headerTitle)}</span>
                 {Match.value(column.getIsSorted()).pipe(
                   Match.when('desc', () => (
                     <ArrowDownIcon className='ml-2 size-4' />
@@ -87,7 +88,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
                   }}
                 >
                   <ArrowUpIcon className='mr-2 size-3.5 text-muted-foreground/70' />
-                  Asc
+                  {t('Asc')}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={() => {
@@ -95,7 +96,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
                   }}
                 >
                   <ArrowDownIcon className='mr-2 size-3.5 text-muted-foreground/70' />
-                  Desc
+                  {t('Desc')}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
@@ -104,7 +105,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
                   }}
                 >
                   <EyeNoneIcon className='mr-2 size-3.5 text-muted-foreground/70' />
-                  Hide
+                  {t('Hide')}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <div className='flex'>

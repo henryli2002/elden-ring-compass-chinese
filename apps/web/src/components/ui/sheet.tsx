@@ -1,4 +1,5 @@
 'use client';
+import { t } from '@/i18n/text';
 
 import * as React from 'react';
 import { Dialog as SheetPrimitive } from '@base-ui/react/dialog';
@@ -62,10 +63,16 @@ function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot='sheet-close'
-            render={<Button variant='ghost' className='absolute top-3 right-3' size='icon-sm' />}
+            render={
+              <Button
+                variant='ghost'
+                className='absolute top-3 right-3'
+                size='icon-sm'
+              />
+            }
           >
             <XIcon />
-            <span className='sr-only'>Close</span>
+            <span className='sr-only'>{t('Close')}</span>
           </SheetPrimitive.Close>
         )}
       </SheetPrimitive.Popup>
@@ -103,7 +110,10 @@ function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   );
 }
 
-function SheetDescription({ className, ...props }: SheetPrimitive.Description.Props) {
+function SheetDescription({
+  className,
+  ...props
+}: SheetPrimitive.Description.Props) {
   return (
     <SheetPrimitive.Description
       data-slot='sheet-description'
